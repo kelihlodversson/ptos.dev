@@ -8,14 +8,43 @@ import { sourceRoot } from '../../data/features';
     <SiteHeader />
     <main id="main" class="project-page feature-detail">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/features/">Features &amp; Ambitions</a></nav>
-      <div class="project-intro"><p class="eyebrow">Features &amp; Ambitions</p><h1>Platform &amp; configuration status</h1><p class="project-tagline">The configuration matters as much as the CPU.</p><p class="project-summary">pTOS spans three processor families, but its memory, GUI and driver paths are not identical. This overview brings their main boundaries together. It summarizes source documentation, rather than certifying every board or application.</p></div>
-      <section aria-labelledby="platform-table-title"><h2 id="platform-table-title">The architectural picture</h2><div class="platform-table-wrap" role="region" aria-label="Platform feature comparison; scroll horizontally on small screens" tabindex="0"><table class="platform-table"><caption>Current documented paths — a tested configuration does not establish all features on all machines.</caption><thead><tr><th scope="col">Family</th><th scope="col">Runtime evidence</th><th scope="col">Address spaces</th><th scope="col">AES / GUI boundary</th></tr></thead><tbody>
-        <tr><th scope="row">m68k</th><td>Atari emulation in Hatari; QEMU m68k virt; Amiga MMU configurations under Amiberry.</td><td>Selected 68030/040/060 MMU configurations. Non-MMU builds retain flat memory. No execute-disable bit on these MMUs.</td><td>Traditional kernel AES in flat configurations. Kernel AES is excluded with per-process address spaces. The external libaes port is tracked in #898.</td></tr>
-        <tr><th scope="row">ARM</th><td>Documented Raspberry Pi 2B, 3 and 400 boots, plus QEMU virt and raspi2b tests. Test coverage differs by configuration.</td><td>Documented virt-arm-aspace and rpi2-aspace paths. The raspi2b address-space test is emulator evidence, not physical-board validation.</td><td>Traditional kernel AES in flat configurations. The external libaes port to protected configurations is tracked in #898.</td></tr>
-        <tr><th scope="row">x86-64 / x32</th><td>QEMU PC with UEFI/OVMF and ring-3 x32 EmuCON. Separate libaes regression configurations cover the desktop, RCS and accessories.</td><td>Per-process page tables with checked user access and supervisor-only kernel mappings.</td><td>Experimental, opt-in libaes.so over kernel CUIS and native VDI, with partial extension support.</td></tr>
-      </tbody></table></div></section>
-      <aside class="feature-status-key"><strong>Booted does not mean complete.</strong><p>The basic x86-64 CLI configuration is not the libaes desktop configuration. A physical Raspberry Pi boot is not evidence that every protected-memory or display option works on that board. Follow the source status and configuration notes for the exact setup.</p></aside>
+      <div class="project-intro">
+        <p class="eyebrow">Features &amp; Ambitions</p>
+        <h1>Platform &amp; configuration status</h1>
+        <p class="project-summary">pTOS 1.0 targets machines with a supported memory management unit (MMU). The kernel uses it to give processes private address spaces. The change to retire flat-memory builds is under review. Existing releases still include those builds. <a href="https://github.com/kelihlodversson/pTOS/pull/1107">Follow the kernel change in PR #1107.</a></p>
+      </div>
+      <section aria-labelledby="platform-table-title">
+        <h2 id="platform-table-title">Native targets for pTOS 1.0</h2>
+        <div class="platform-table-wrap" role="region" aria-labelledby="platform-table-title" tabindex="0">
+          <table class="platform-table">
+            <caption>Configurations retained by the MMU-only kernel change</caption>
+            <thead><tr><th scope="col">Platform</th><th scope="col">CPU and configuration</th><th scope="col">Boot environment</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Atari Falcon and TT</th><td>68030 or 68040 with MMU. The matching <code>falcon-aspace</code> and <code>falcon-aspace040</code> builds produce 512 KiB ROMs.</td><td>External EmuCON shell</td></tr>
+              <tr><th scope="row">Amiga</th><td>68030 with MMU and a 256 KiB ROM, or 68040/060 with MMU and a 512 KiB ROM. Both profiles require Zorro II fast RAM.</td><td>External EmuCON shell</td></tr>
+              <tr><th scope="row">Raspberry Pi</th><td>Pi 1 and original Zero, Pi 2B, Pi 3 and CM3, and Pi 4 and 400. These kernels use 32-bit ARM.</td><td>External EmuCON on the boot drive</td></tr>
+              <tr><th scope="row">QEMU virt</th><td>ARM Cortex-A7 or virtual m68k with a 68040 MMU.</td><td>External EmuCON shell</td></tr>
+              <tr><th scope="row">UEFI PC</th><td>x86-64 kernel with x32 userspace. Applications run in 64-bit mode with 32-bit pointers and longs.</td><td>EmuCON, or the experimental external GEM desktop with <code>libaes.so</code> over CUIS</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
       <div class="project-sections">
+        <section>
+          <h2>Booting ARM or m68k</h2>
+          <p>For the MMU-only builds, put the supplied <code>EMUCON.TOS</code> in the root of the boot drive, even on a ROM-booted Atari or Amiga. The Raspberry Pi media include it there. These releases boot to the shell while the external GEM desktop port is in development. <a href="https://github.com/kelihlodversson/pTOS/issues/898">Track the ARM and m68k GUI port.</a></p>
+        </section>
+        <section id="classic-machines">
+          <h2>Classic machines and programs</h2>
+          <div>
+            <p>For an Atari ST, STe, Mega ST or Mega STe, EmuTOS continues to support the original hardware. The pre-cutover pTOS source also contains the flat Atari, Amiga, ARM and ColdFire builds. <a href="https://emutos.sourceforge.io/">EmuTOS</a> · <a href="https://github.com/kelihlodversson/pTOS/tree/01035d0c0cfe7aea0f4d02f5033da18caf5ecc84">Pre-cutover pTOS source (01035d0)</a></p>
+            <p>Classic m68k PRG programs can still use the basepage and GEMDOS interfaces on supported MMU m68k machines. On ARM and x32, ParaTOS can run compatible m68k programs as guests. <a href="/projects/paratos/">ParaTOS compatibility</a></p>
+          </div>
+        </section>
+        <section>
+          <h2>Where it has booted</h2>
+          <p>The cutover was tested with QEMU on Raspberry Pi 2, virtual ARM and m68k, and x32 UEFI, and with Hatari on an emulated 68030 Falcon. The Amiga ROMs have dedicated Amiberry test jobs. Earlier physical boots are documented for Pi 2B, Pi 3 and Pi 400. Physical-board qualification of the shell-only images is still pending. <a href="https://github.com/kelihlodversson/pTOS/blob/aa408b489ab425f182391114bc1ca531bc4e3c56/doc/native-targets.txt">Kernel target matrix and test coverage</a></p>
+        </section>
         <section><h2>Native process scheduling</h2><p>Multithreading defaults on in eligible x32, ARMv7 and m68k user-address-space builds. Timer preemption defaults on for qualified x32, ARMv7 and 68040 stack-ABI configurations, including the x32 desktop preset. Runtime CPU and return-frame eligibility still apply. Fork also requires a supported copy-on-write configuration, with classic 68k ROM-window and fastcall builds excluded.</p></section>
       </div>
       <section class="feature-evidence" aria-labelledby="platform-sources"><h2 id="platform-sources">Authoritative status</h2><ul><li><a href={`${sourceRoot}doc/status.txt`}>Boot-tested hardware and emulator configurations</a></li><li><a href={`${sourceRoot}doc/libaes-compatibility.md`}>AES configuration and compatibility matrix</a></li><li><a href={`${sourceRoot}doc/mmu-address-space.txt`}>ARM and m68k memory configuration scope</a></li><li><a href={`${sourceRoot}doc/x86_64-address-space.txt`}>x86-64 address-space model</a></li><li><a href={`${sourceRoot}doc/native-scheduler-plan.txt`}>Native scheduler and fork configuration</a></li><li><a href="https://github.com/kelihlodversson/pTOS/issues/898">External libaes and CUIS port to protected ARM and m68k (#898)</a></li></ul></section>

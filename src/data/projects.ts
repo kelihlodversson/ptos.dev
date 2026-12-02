@@ -26,25 +26,25 @@ export const projects = [
     summary: 'GCC, GNU Binutils and a C SDK for pTOS applications and freestanding kernels on m68k, ARM and x86-64.',
     repository: 'https://github.com/kelihlodversson/pTOS-toolchain',
     sections: [
-      { title: 'A shared development kit', text: 'The pTOS toolchain brings together target-specific GCC and GNU Binutils builds, libgcc, libcmini headers and libraries, and program startup objects. It provides a consistent starting point for building native C applications and the operating-system kernel.' },
+      { title: 'A shared development kit', text: 'The pTOS toolchain brings together target-specific GCC and GNU Binutils builds, libgcc, pt/libc headers and libraries, and program startup objects. It provides a consistent starting point for building native C applications and the operating-system kernel.' },
       { title: 'Three target families', text: 'The SDK covers m68k ELF32 and MiNT PRG+ELF, ARM ELF32, and x86-64 using the x32 ABI for applications. The x86-64 toolchain also provides an LP64 mode for freestanding kernel work. Architecture and calling-convention choices must match the libraries and startup objects used by an application.' },
       { title: 'Ready to install', text: 'The stable SDK is available through the signed pTOS APT repository on Ubuntu and a Homebrew tap on macOS. Install all three targets together or choose a single SDK below. Source builds remain available for custom compiler versions.' },
       {
         title: 'Freestanding C++',
-        text: 'Current source builds include g++ for m68k, ARM and x32. They use libcmini for the C library and support freestanding C++ code that can run without libstdc++ or a C++ runtime.',
+        text: 'Current source builds include g++ for m68k, ARM and x32. They use pt/libc for the C library and support freestanding C++ code that can run without libstdc++ or a C++ runtime.',
         source: { label: 'Freestanding C++ build instructions', url: 'https://github.com/kelihlodversson/pTOS-toolchain/blob/c68b2b01ef8f0e440673931f590ab6a89ac5103b/README.md#compile-freestanding-c' },
       },
     ],
   },
   {
-    slug: 'libcmini', group: 'projects', name: 'libcmini port', category: 'Subproject',
-    tagline: 'A small C library, reaching further.',
-    summary: 'Extending the small-footprint Atari C library with the startup code and bindings needed by native pTOS programs.',
-    repository: 'https://github.com/kelihlodversson/libcmini',
+    slug: 'pt-libc', group: 'projects', name: 'pt/libc', category: 'Subproject',
+    tagline: 'The C library for native pTOS applications.',
+    summary: 'pt/libc provides a compact C library, startup code and system-call bindings for m68k, ARM and x32.',
+    repository: 'https://github.com/kelihlodversson/pt-libc',
     sections: [
-      { title: 'Small by design', text: 'libcmini is a small-footprint C library originating in the Atari ecosystem. It offers an alternative for programs that need a modest set of C library functions without a full Unix compatibility layer. The pTOS fork retains that focus while adding support for further processor architectures.' },
+      { title: 'Small by design', text: 'pt/libc grew out of FreeMiNT’s libcmini. It keeps the small footprint useful to GEM applications and adds bindings for native pTOS programs.' },
       { title: 'Native pTOS support', text: 'The port includes ARM startup code and GEMDOS, BIOS and XBIOS bindings, alongside the existing m68k configurations. An x32 configuration supports pTOS on x86-64 with 32-bit pointers and longs, including program and accessory startup contracts.' },
-      { title: 'Part of the application stack', text: 'libcmini is used by the pTOS SDK and related applications such as TypeShelf and RCS. It is not a full POSIX implementation. Validation and available functions vary by target; the ARM port documentation still identifies end-to-end testing against a running pTOS kernel as an outstanding item.' },
+      { title: 'Linking an application', text: 'Current source builds install the static archive as libc.a. The pTOS-toolchain GCC driver selects it automatically for normal application links. Use -lc when naming the library explicitly. SDK v1.0.3 predates the rename and uses libcmini.' },
     ],
   },
   {

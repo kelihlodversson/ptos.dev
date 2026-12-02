@@ -1,5 +1,5 @@
 // Curated tracker snapshots, not build-time or browser GitHub API calls.
-export const issuesReviewedAt = "2026-11-26";
+export const issuesReviewedAt = "2026-12-02";
 type FeatureIssue = {
   number: number;
   title: string;
@@ -11,7 +11,7 @@ type FeatureIssue = {
 export const featureIssues: Record<string, FeatureIssue[]> = {
   "portable-architecture": [
     {"number": 898, "title": "Extend external libaes and CUIS to ARM and m68k", "url": "https://github.com/kelihlodversson/pTOS/issues/898", "summary": "Bring external libaes and CUIS to ARM and m68k protected configurations.", "status": "Open"},
-    {"number": 644, "title": "Remove support for a single address space on the non-legacy architectures", "url": "https://github.com/kelihlodversson/pTOS/issues/644", "summary": "Track the proposal to retire flat-memory configurations on non-legacy targets.", "status": "Open"},
+    {"number": 644, "title": "Require an MMU; remove non-MMU targets, kernel AES and embedded desktop/CLI", "url": "https://github.com/kelihlodversson/pTOS/issues/644", "summary": "Require an MMU on every supported native machine and move ARM and m68k releases to the external shell.", "status": "In progress", "implementation": {"label": "Native target retirement in PR #1107", "url": "https://github.com/kelihlodversson/pTOS/pull/1107"}},
     {"number": 75, "title": "Make QEMU ARM virt hardware discovery device-tree driven", "url": "https://github.com/kelihlodversson/pTOS/issues/75", "summary": "Replace fixed ARM hardware addresses with shared Device Tree resource discovery.", "status": "Open"},
   ],
   "address-spaces": [
@@ -25,9 +25,8 @@ export const featureIssues: Record<string, FeatureIssue[]> = {
     {"number": 886, "title": "libaes: finish extended window and clipboard compatibility", "url": "https://github.com/kelihlodversson/pTOS/issues/886", "summary": "Complete applicable extended window and clipboard behavior.", "status": "Open"},
   ],
   "native-applications": [
-    {"number": 1008, "title": "Epic: Pexecve-first process ABI, native ELF argv startup and 68k-only Pexec compatibility", "url": "https://github.com/kelihlodversson/pTOS/issues/1008", "summary": "Track the planned Pexecve interface and native ELF argument startup alongside classic 68k Pexec compatibility.", "status": "Open"},
-    {"number": 673, "title": "Complete shared libcmini integration for native applications", "url": "https://github.com/kelihlodversson/pTOS/issues/673", "summary": "Complete a separately linked shared libcmini for native dynamic applications.", "status": "Open"},
-    {"number": 323, "title": "FDPIC execution: independently loadable regions and function descriptors", "url": "https://github.com/kelihlodversson/pTOS/issues/323", "summary": "Explore independently placed executable regions and function descriptors, including non-MMU use.", "status": "Open"},
+    {"number": 673, "title": "Complete shared libcmini integration for native applications", "url": "https://github.com/kelihlodversson/pTOS/issues/673", "summary": "Provide a shared pt/libc for dynamically linked native applications.", "status": "Open"},
+    {"number": 323, "title": "FDPIC execution: independently loadable regions and function descriptors", "url": "https://github.com/kelihlodversson/pTOS/issues/323", "summary": "Explore independently placed executable regions and function descriptors.", "status": "Open"},
     {"number": 83, "title": "Add ELF64 userspace and a native 64-bit process ABI", "url": "https://github.com/kelihlodversson/pTOS/issues/83", "summary": "Define ELF64 loading and a native 64-bit userspace ABI alongside ELF32 support.", "status": "Open"},
   ],
   "graphics-fonts": [
@@ -38,7 +37,7 @@ export const featureIssues: Record<string, FeatureIssue[]> = {
   "tos-gem": [
     {"number": 674, "title": "m68k: emulate Super() and Supexec() in user mode for classic programs", "url": "https://github.com/kelihlodversson/pTOS/issues/674", "summary": "Explore protected user-mode emulation of classic m68k Super() and Supexec() behavior.", "status": "Open"},
     {"number": 836, "title": "AES: Support version 3 (RSXHDR) resource files with 32-bit offsets", "url": "https://github.com/kelihlodversson/pTOS/issues/836", "summary": "Support version-3 resource headers and 32-bit resource offsets.", "status": "Open"},
-    {"number": 198, "title": "[VFS] LFN and FreeMiNT directory API; Fsfirst/Fsnext wrappers on m68k only", "url": "https://github.com/kelihlodversson/pTOS/issues/198", "summary": "Add long filenames and FreeMiNT directory enumeration, with classic search wrappers for m68k.", "status": "Open"},
+    {"number": 198, "title": "[VFS] LFN and FreeMiNT directory API with m68k GEMDOS search compatibility", "url": "https://github.com/kelihlodversson/pTOS/issues/198", "summary": "Track acceptance of the merged UTF-8 VFAT and directory APIs, including classic m68k search compatibility.", "status": "Open"},
   ],
   "hardware-devices": [
     {"number": 75, "title": "Make QEMU ARM virt hardware discovery device-tree driven", "url": "https://github.com/kelihlodversson/pTOS/issues/75", "summary": "Discover ARM platform resources from Device Tree instead of hardcoded addresses.", "status": "Open"},
