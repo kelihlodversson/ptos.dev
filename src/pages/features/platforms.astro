@@ -11,7 +11,7 @@ import { sourceRoot } from '../../data/features';
       <div class="project-intro">
         <p class="eyebrow">Features &amp; Ambitions</p>
         <h1>Platform &amp; configuration status</h1>
-        <p class="project-summary">pTOS 1.0 targets machines with a supported memory management unit (MMU). The kernel uses it to give processes private address spaces. The change to retire flat-memory builds is under review. Existing releases still include those builds. <a href="https://github.com/kelihlodversson/pTOS/pull/1107">Follow the kernel change in PR #1107.</a></p>
+        <p class="project-summary">pTOS 1.0 targets machines with a supported memory management unit (MMU). The kernel uses it to give processes private address spaces. The MMU requirement is in the development kernel on master. Older releases can still include flat-memory builds. <a href="https://github.com/kelihlodversson/pTOS/pull/1107">Read the merged kernel change.</a></p>
       </div>
       <section aria-labelledby="platform-table-title">
         <h2 id="platform-table-title">Native targets for pTOS 1.0</h2>
@@ -37,13 +37,13 @@ import { sourceRoot } from '../../data/features';
         <section id="classic-machines">
           <h2>Classic machines and programs</h2>
           <div>
-            <p>For an Atari ST, STe, Mega ST or Mega STe, EmuTOS continues to support the original hardware. The pre-cutover pTOS source also contains the flat Atari, Amiga, ARM and ColdFire builds. <a href="https://emutos.sourceforge.io/">EmuTOS</a> · <a href="https://github.com/kelihlodversson/pTOS/tree/01035d0c0cfe7aea0f4d02f5033da18caf5ecc84">Pre-cutover pTOS source (01035d0)</a></p>
+            <p>For an Atari ST, STe, Mega ST or Mega STe, EmuTOS continues to support the original hardware. The pre-cutover pTOS source also contains the flat Atari, Amiga, ARM and ColdFire builds. <a href="https://emutos.sourceforge.io/">EmuTOS</a> · <a href="https://github.com/kelihlodversson/pTOS/tree/last-non-mmu">Last non-MMU pTOS source (last-non-mmu)</a></p>
             <p>Classic m68k PRG programs can still use the basepage and GEMDOS interfaces on supported MMU m68k machines. On ARM and x32, ParaTOS can run compatible m68k programs as guests. <a href="/projects/paratos/">ParaTOS compatibility</a></p>
           </div>
         </section>
         <section>
           <h2>Where it has booted</h2>
-          <p>The cutover was tested with QEMU on Raspberry Pi 2, virtual ARM and m68k, and x32 UEFI, and with Hatari on an emulated 68030 Falcon. The Amiga ROMs have dedicated Amiberry test jobs. Earlier physical boots are documented for Pi 2B, Pi 3 and Pi 400. Physical-board qualification of the shell-only images is still pending. <a href="https://github.com/kelihlodversson/pTOS/blob/aa408b489ab425f182391114bc1ca531bc4e3c56/doc/native-targets.txt">Kernel target matrix and test coverage</a></p>
+          <p>The cutover was tested with QEMU on Raspberry Pi 2, virtual ARM and m68k, and x32 UEFI, and with Hatari on an emulated 68030 Falcon. The Amiga ROMs have dedicated Amiberry test jobs. Earlier physical boots are documented for Pi 2B, Pi 3 and Pi 400. Physical-board qualification of the shell-only images is still pending. <a href="https://github.com/kelihlodversson/pTOS/blob/master/doc/native-targets.txt">Kernel target matrix and test coverage</a></p>
         </section>
         <section><h2>Native process scheduling</h2><p>Multithreading defaults on in eligible x32, ARMv7 and m68k user-address-space builds. Timer preemption defaults on for qualified x32, ARMv7 and 68040 stack-ABI configurations, including the x32 desktop preset. Runtime CPU and return-frame eligibility still apply. Fork also requires a supported copy-on-write configuration, with classic 68k ROM-window and fastcall builds excluded.</p></section>
       </div>
