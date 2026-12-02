@@ -38,13 +38,13 @@ export const projects = [
   },
   {
     slug: 'pt-libc', group: 'projects', name: 'pt/libc', category: 'Subproject',
-    tagline: 'The C library for native pTOS applications.',
-    summary: 'pt/libc provides a compact C library, startup code and system-call bindings for m68k, ARM and x32.',
+    tagline: 'The default C library for native pTOS applications.',
+    summary: 'On m68k, ARM and x32, pt/libc supplies the C headers, library functions and startup code that takes a program from launch to main().',
     repository: 'https://github.com/kelihlodversson/pt-libc',
     sections: [
-      { title: 'Small by design', text: 'pt/libc grew out of FreeMiNT’s libcmini. It keeps the small footprint useful to GEM applications and adds bindings for native pTOS programs.' },
-      { title: 'Native pTOS support', text: 'The port includes ARM startup code and GEMDOS, BIOS and XBIOS bindings, alongside the existing m68k configurations. An x32 configuration supports pTOS on x86-64 with 32-bit pointers and longs, including program and accessory startup contracts.' },
-      { title: 'Linking an application', text: 'Current source builds install the static archive as libc.a. The pTOS-toolchain GCC driver selects it automatically for normal application links. Use -lc when naming the library explicitly. SDK v1.0.3 predates the rename and uses libcmini.' },
+      { title: 'What the toolchain links', text: 'When you build a C application with the current pTOS-toolchain sources, GCC links the startup object and libc.a for your target automatically. The startup code passes control to main(), and the library provides the C functions and GEMDOS bindings your program calls.' },
+      { title: 'Classic Atari applications', text: 'pt/libc grew out of FreeMiNT’s libcmini and still supports classic m68k GEMDOS programs. Its small footprint is useful for those programs as well as native pTOS applications.' },
+      { title: 'Migrating from libcmini', text: 'If your build names the archive explicitly, change libcmini.a to libc.a. If it uses linker options, change -lcmini to -lc. SDK v1.0.3 still uses the old name. The current pt/libc archive is static. A shared libc.so is planned.' },
     ],
   },
   {
