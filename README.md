@@ -139,6 +139,12 @@ is the authority for its API and configuration scope, not the retired typed
 kernel AES service. Keep userspace AES's x32-only status and the GUI limits of
 protected ARM/m68k configurations explicit when updating content.
 
+The platform page documents the pTOS 1.0 target policy in kernel issue #644.
+While kernel PR #1107 is open, its target matrix is linked by commit and the
+classic-machine link points to its verified pre-cutover base. When the kernel
+change lands and the legacy tag is published, update the release wording and
+point the classic-machine link to that tag.
+
 `public/images/features/libaes-objects.png` is the unchanged source screenshot
 from pTOS's `doc/screenshots/`; its feature page credits that source. The fonts
 page reuses TypeShelf's original specimen screenshot. Diagrams are conceptual
