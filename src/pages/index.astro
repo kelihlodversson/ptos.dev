@@ -27,12 +27,12 @@ import SiteHeader from '../components/SiteHeader.astro';
       </section>
       <section class="direction" aria-labelledby="direction-title">
         <div><p class="eyebrow">The direction</p><h2 id="direction-title">Familiar foundations.<br />Room to explore.</h2></div>
-        <p>pTOS 1.0 will require an MMU on m68k, ARM and x86-64. The ARM and m68k images under review boot to the EmuCON shell. The x32 desktop runs GEM applications with userspace AES. <a href="/features/platforms/">See supported machines and classic Atari options.</a></p>
+        <p>The current pTOS kernel requires an MMU on m68k, ARM and x86-64. ARM and m68k boot to EmuCON. The experimental x32 desktop runs GEM applications with userspace AES. <a href="/features/platforms/">See supported machines and classic Atari options.</a></p>
         <p class="architecture-label" aria-label="Target processor families">m68k <span aria-hidden="true">/</span> ARM <span aria-hidden="true">/</span> x86-64</p>
       </section>
       <section class="feature-home" aria-labelledby="feature-home-title">
-        <div><p class="eyebrow">Development status</p><h2 id="feature-home-title">Native processes and threads</h2></div>
-        <div><p>pTOS now schedules native processes and threads on supported MMU builds. Eligible x32, ARMv7 and 68040 configurations enable timer preemption by default. An experimental x32 desktop runs GEM application services in a shared userspace library.</p><a class="read-more" href="/features/">Explore features &amp; ambitions <span aria-hidden="true">→</span></a></div>
+        <div><p class="eyebrow">Development status</p><h2 id="feature-home-title">Native graphics and compatibility</h2></div>
+        <div><p>Native ELF programs can draw through a userspace VDI library and shared display surfaces. OrthoTOS runs classic PRGs on m68k, and ParaTOS emulates them on ARM and x32. The <a href="https://docs.ptos.dev/">Programmer’s Reference</a> covers these interfaces and the new GEMDOS directory and process calls.</p><a class="read-more" href="/features/">Explore features &amp; ambitions <span aria-hidden="true">→</span></a></div>
       </section>
       {['projects', 'apps'].map(group => <section class="project-directory" id={group} aria-labelledby={`${group}-title`}>
         <div class="directory-heading"><p class="eyebrow">{group === 'projects' ? 'Building the foundations' : 'Made for GEM'}</p><h2 id={`${group}-title`}>{group === 'projects' ? 'Subprojects' : 'Related apps'}</h2><p>{group === 'projects' ? 'Tools, libraries and compatibility work that help the pTOS ecosystem grow.' : 'Classic ideas and new tools, taking shape alongside pTOS.'}</p></div>

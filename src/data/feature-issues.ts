@@ -11,7 +11,6 @@ type FeatureIssue = {
 export const featureIssues: Record<string, FeatureIssue[]> = {
   "portable-architecture": [
     {"number": 898, "title": "Extend external libaes and CUIS to ARM and m68k", "url": "https://github.com/kelihlodversson/pTOS/issues/898", "summary": "Bring external libaes and CUIS to ARM and m68k protected configurations.", "status": "Open"},
-    {"number": 644, "title": "Require an MMU; remove non-MMU targets, kernel AES and embedded desktop/CLI", "url": "https://github.com/kelihlodversson/pTOS/issues/644", "summary": "Require an MMU on every supported native machine and move ARM and m68k releases to the external shell.", "status": "In progress", "implementation": {"label": "Native target retirement in PR #1107", "url": "https://github.com/kelihlodversson/pTOS/pull/1107"}},
     {"number": 75, "title": "Make QEMU ARM virt hardware discovery device-tree driven", "url": "https://github.com/kelihlodversson/pTOS/issues/75", "summary": "Replace fixed ARM hardware addresses with shared Device Tree resource discovery.", "status": "Open"},
   ],
   "address-spaces": [
@@ -19,17 +18,17 @@ export const featureIssues: Record<string, FeatureIssue[]> = {
   ],
   "userspace-aes": [
     {"number": 898, "title": "Extend external libaes and CUIS to ARM and m68k", "url": "https://github.com/kelihlodversson/pTOS/issues/898", "summary": "Extend the userspace GUI path beyond x32 once its kernel and ABI prerequisites are ready.", "status": "Open"},
-    {"number": 915, "title": "Audit and minimize CUIS syscall surface (not a second AES API)", "url": "https://github.com/kelihlodversson/pTOS/issues/915", "summary": "Reduce the privileged CUIS interface while retaining GEM policy in libaes.", "status": "Open"},
     {"number": 884, "title": "libaes: complete extended events, replay and application control", "url": "https://github.com/kelihlodversson/pTOS/issues/884", "summary": "Finish applicable extended events, input replay and application-control behavior.", "status": "Open"},
     {"number": 885, "title": "libaes: add applicable extended menus, objects and windowed forms", "url": "https://github.com/kelihlodversson/pTOS/issues/885", "summary": "Add extended menus, object support and windowed forms.", "status": "Open"},
     {"number": 886, "title": "libaes: finish extended window and clipboard compatibility", "url": "https://github.com/kelihlodversson/pTOS/issues/886", "summary": "Complete applicable extended window and clipboard behavior.", "status": "Open"},
   ],
   "native-applications": [
-    {"number": 673, "title": "Complete shared libcmini integration for native applications", "url": "https://github.com/kelihlodversson/pTOS/issues/673", "summary": "Provide a shared pt/libc for dynamically linked native applications.", "status": "Open"},
+    {"number": 673, "title": "Complete shared pt/libc (libc.so) integration for native ELF applications", "url": "https://github.com/kelihlodversson/pTOS/issues/673", "summary": "Track integration of the shared pt/libc runtime in native ELF builds and packaging.", "status": "Open"},
     {"number": 323, "title": "FDPIC execution: independently loadable regions and function descriptors", "url": "https://github.com/kelihlodversson/pTOS/issues/323", "summary": "Explore independently placed executable regions and function descriptors.", "status": "Open"},
     {"number": 83, "title": "Add ELF64 userspace and a native 64-bit process ABI", "url": "https://github.com/kelihlodversson/pTOS/issues/83", "summary": "Define ELF64 loading and a native 64-bit userspace ABI alongside ELF32 support.", "status": "Open"},
   ],
   "graphics-fonts": [
+    {"number": 1110, "title": "Userspace VDI and CDIS composition", "url": "https://github.com/kelihlodversson/pTOS/issues/1110", "summary": "Extend workstation and desktop coverage following the first native VDI and shared-surface implementation.", "status": "In progress", "implementation": {"label": "Merged native VDI and CDIS implementation", "url": "https://github.com/kelihlodversson/pTOS/pull/1126"}},
     {"number": 283, "title": "Unify Falcon 16-bit VDI with packed truecolor backend", "url": "https://github.com/kelihlodversson/pTOS/issues/283", "summary": "Route Falcon 16-bit graphics through the shared packed truecolor renderer.", "status": "Open"},
     {"number": 637, "title": "vdi: skewed text turned by 90° loses its skew on 16-bit (true colour) screens", "url": "https://github.com/kelihlodversson/pTOS/issues/637", "summary": "Fix skewed, rotated text rendering on truecolor screens.", "status": "Open"},
     {"number": 94, "title": "VDI: boot/runtime validation on non-Raspberry Pi targets (Amiga, ColdFire, TT/Falcon)", "url": "https://github.com/kelihlodversson/pTOS/issues/94", "summary": "Extend boot and drawing validation of the shared VDI changes on other targets.", "status": "Open"},
