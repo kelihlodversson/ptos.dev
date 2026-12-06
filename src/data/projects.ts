@@ -1,22 +1,13 @@
 export const projects = [
   {
-    slug: 'paratos', group: 'projects', name: 'ParaTos', category: 'Subproject',
+    slug: 'paratos', group: 'projects', name: 'ParaTOS', category: 'Subproject',
     tagline: 'A bridge for classic TOS programs.',
-    summary: 'Run compatible m68k TOS command-line programs through CPU emulation and native system-call translation.',
+    summary: 'Run compatible m68k TOS programs through ParaTOS emulation or OrthoTOS native execution.',
     repository: 'https://github.com/SapionAps/ParaTos',
     sections: [
       { title: 'Classic programs, different hosts', text: 'ParaTos emulates the m68000 CPU with Musashi and translates guest system calls into calls to the host operating system. It runs in userspace on Linux and macOS, with a separate native pTOS backend for ARM and x32. It translates operating-system calls rather than emulating an entire Atari ST.' },
-      { title: 'The pTOS connection', text: 'The native pTOS backend provides shared guest loading, memory and process emulation, with architecture-specific syscall adapters. With the required kernel support and configuration, pTOS can dispatch classic 68k programs to ParaTos directly.' },
-      {
-        title: 'Staged execution on pTOS',
-        text: 'On ARM and x32 builds with native scheduling and the required Pclone support, staged guest Pexec modes 4, 6, 104 and 106 start a native child. The child shares guest RAM, inherits file descriptors and a working directory, and uses the kernel’s process IDs and wait calls. The native backend is boot-tested under QEMU on both targets.',
-        source: { label: 'Native pTOS backend and test coverage', url: 'https://github.com/SapionAps/ParaTos/blob/97f2806a6629c30e34b78d1f0aa90a1695898cd1/host/ptos/README.txt' },
-      },
-      {
-        title: 'Staged execution on POSIX hosts',
-        text: 'The POSIX backend runs staged guests in separate host processes with shared guest RAM. Each child has its own host descriptor table and working directory. For Pfork and Pvfork, the child gets a private snapshot if guest RAM was already shared.',
-        source: { label: 'POSIX guest process and memory behavior', url: 'https://github.com/SapionAps/ParaTos/blob/97f2806a6629c30e34b78d1f0aa90a1695898cd1/host/posix/README.md' },
-      },
+      { title: 'The pTOS connection', text: 'On ARM and x32, pTOS can run compatible PRGs through ParaTOS and translate guest calls to native GEMDOS. The native backend supports staged Pexec and forwards directory operations through the host descriptor interface.' },
+      { title: 'OrthoTOS on m68k', text: 'OrthoTOS runs classic PRG instructions on the m68k CPU inside a protected process. It translates legacy GEMDOS calls in userspace and can load native VDI and provide selected Line-A drawing operations to guests with a delegated surface.', source: { label: 'PRG interpreter setup in the Programmer’s Reference', url: 'https://docs.ptos.dev/os-variants/ptos/prg-interpreters/' } },
       { title: 'Current scope', text: 'Compatibility depends on the system calls a program uses. Programs that access hardware directly or patch operating-system trap vectors are outside the intended scope. Guest GEM/AES support remains follow-up work. An optional x32 VDI adapter supports a documented subset of operations.' },
     ],
   },
@@ -44,7 +35,8 @@ export const projects = [
     sections: [
       { title: 'What the toolchain links', text: 'When you build a C application with the current pTOS-toolchain sources, GCC links the startup object and libc.a for your target automatically. The startup code passes control to main(), and the library provides the C functions and GEMDOS bindings your program calls.' },
       { title: 'Classic Atari applications', text: 'pt/libc grew out of FreeMiNT’s libcmini and still supports classic m68k GEMDOS programs. Its small footprint is useful for those programs as well as native pTOS applications.' },
-      { title: 'Migrating from libcmini', text: 'If your build names the archive explicitly, change libcmini.a to libc.a. If it uses linker options, change -lcmini to -lc. SDK v1.0.3 still uses the old name. The current pt/libc archive is static. A shared libc.so is planned.' },
+      { title: 'Native directories and legacy bindings', text: 'The current library reads batches of UTF-8 directory records through Dreadents. Compatibility bindings supply the historical MiNT directory and DTA calls for existing source and for PRGs launched by OrthoTOS.', source: { label: 'pt/libc Programmer’s Reference', url: 'https://docs.ptos.dev/os-variants/ptos/pt-libc/' } },
+      { title: 'Migrating from libcmini', text: 'If your build names the archive explicitly, change libcmini.a to libc.a. If it uses linker options, change -lcmini to -lc. SDK v1.0.3 still uses the old name. Current builds also provide libc.so and the matching GEMDOS compatibility library libcmpt.so.' },
     ],
   },
   {

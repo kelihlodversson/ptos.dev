@@ -11,17 +11,17 @@ import { sourceRoot } from '../../data/features';
       <div class="project-intro">
         <p class="eyebrow">Features &amp; Ambitions</p>
         <h1>Platform &amp; configuration status</h1>
-        <p class="project-summary">pTOS 1.0 targets machines with a supported memory management unit (MMU). The kernel uses it to give processes private address spaces. The MMU requirement is in the development kernel on master. Older releases can still include flat-memory builds. <a href="https://github.com/kelihlodversson/pTOS/pull/1107">Read the merged kernel change.</a></p>
+        <p class="project-summary">The current pTOS development kernel targets machines with a supported memory management unit (MMU). The kernel uses it to give processes private address spaces. <a href="https://github.com/kelihlodversson/pTOS/pull/1107">Read the merged kernel change.</a></p>
       </div>
       <section aria-labelledby="platform-table-title">
-        <h2 id="platform-table-title">Native targets for pTOS 1.0</h2>
+        <h2 id="platform-table-title">Native development targets</h2>
         <div class="platform-table-wrap" role="region" aria-labelledby="platform-table-title" tabindex="0">
           <table class="platform-table">
             <caption>Configurations retained by the MMU-only kernel change</caption>
             <thead><tr><th scope="col">Platform</th><th scope="col">CPU and configuration</th><th scope="col">Boot environment</th></tr></thead>
             <tbody>
               <tr><th scope="row">Atari Falcon and TT</th><td>68030 or 68040 with MMU. The matching <code>falcon-aspace</code> and <code>falcon-aspace040</code> builds produce 512 KiB ROMs.</td><td>External EmuCON shell</td></tr>
-              <tr><th scope="row">Amiga</th><td>68030 with MMU and a 256 KiB ROM, or 68040/060 with MMU and a 512 KiB ROM. Both profiles require Zorro II fast RAM.</td><td>External EmuCON shell</td></tr>
+              <tr><th scope="row">Amiga</th><td>68030, 68040 or 68060 with MMU and a 512 KiB ROM. The profiles require Zorro II fast RAM.</td><td>External EmuCON shell</td></tr>
               <tr><th scope="row">Raspberry Pi</th><td>Pi 1 and original Zero, Pi 2B, Pi 3 and CM3, and Pi 4 and 400. These kernels use 32-bit ARM.</td><td>External EmuCON on the boot drive</td></tr>
               <tr><th scope="row">QEMU virt</th><td>ARM Cortex-A7 or virtual m68k with a 68040 MMU.</td><td>External EmuCON shell</td></tr>
               <tr><th scope="row">UEFI PC</th><td>x86-64 kernel with x32 userspace. Applications run in 64-bit mode with 32-bit pointers and longs.</td><td>EmuCON, or the experimental external GEM desktop with <code>libaes.so</code> over CUIS</td></tr>
@@ -32,20 +32,20 @@ import { sourceRoot } from '../../data/features';
       <div class="project-sections">
         <section>
           <h2>Booting ARM or m68k</h2>
-          <p>For the MMU-only builds, put the supplied <code>EMUCON.TOS</code> in the root of the boot drive, even on a ROM-booted Atari or Amiga. The Raspberry Pi media include it there. These releases boot to the shell while the external GEM desktop port is in development. <a href="https://github.com/kelihlodversson/pTOS/issues/898">Track the ARM and m68k GUI port.</a></p>
+          <p>For the MMU-only builds, put the supplied <code>EMUCON.TOS</code> in the root of the boot drive, even on a ROM-booted Atari or Amiga. The Raspberry Pi media include it there. These builds boot to the shell while the external GEM desktop port is in development. <a href="https://github.com/kelihlodversson/pTOS/issues/898">Track the ARM and m68k GUI port.</a></p>
         </section>
         <section id="classic-machines">
           <h2>Classic machines and programs</h2>
           <div>
             <p>For an Atari ST, STe, Mega ST or Mega STe, EmuTOS continues to support the original hardware. The pre-cutover pTOS source also contains the flat Atari, Amiga, ARM and ColdFire builds. <a href="https://emutos.sourceforge.io/">EmuTOS</a> · <a href="https://github.com/kelihlodversson/pTOS/tree/last-non-mmu">Last non-MMU pTOS source (last-non-mmu)</a></p>
-            <p>Classic m68k PRG programs can still use the basepage and GEMDOS interfaces on supported MMU m68k machines. On ARM and x32, ParaTOS can run compatible m68k programs as guests. <a href="/projects/paratos/">ParaTOS compatibility</a></p>
+            <p>pTOS loads native ELF programs. OrthoTOS provides classic PRG startup on supported m68k machines, and ParaTOS emulates compatible m68k programs on ARM and x32. <a href="/projects/paratos/">ParaTOS compatibility</a></p>
           </div>
         </section>
         <section>
           <h2>Where it has booted</h2>
           <p>The cutover was tested with QEMU on Raspberry Pi 2, virtual ARM and m68k, and x32 UEFI, and with Hatari on an emulated 68030 Falcon. The Amiga ROMs have dedicated Amiberry test jobs. Earlier physical boots are documented for Pi 2B, Pi 3 and Pi 400. Physical-board qualification of the shell-only images is still pending. <a href="https://github.com/kelihlodversson/pTOS/blob/master/doc/native-targets.txt">Kernel target matrix and test coverage</a></p>
         </section>
-        <section><h2>Native process scheduling</h2><p>Multithreading defaults on in eligible x32, ARMv7 and m68k user-address-space builds. Timer preemption defaults on for qualified x32, ARMv7 and 68040 stack-ABI configurations, including the x32 desktop preset. Runtime CPU and return-frame eligibility still apply. Fork also requires a supported copy-on-write configuration, with classic 68k ROM-window and fastcall builds excluded.</p></section>
+        <section><h2>Native process scheduling</h2><p>The native presets enable processes and threads. The original Pi Zero and Pi 1 switch threads cooperatively. Timer preemption defaults on for qualified x32, ARMv7 and 68040 stack-ABI configurations, including the x32 desktop preset. Runtime CPU and return-frame eligibility still apply. Fork also requires a supported copy-on-write configuration, with classic 68k ROM-window and fastcall builds excluded.</p></section>
       </div>
       <section class="feature-evidence" aria-labelledby="platform-sources"><h2 id="platform-sources">Authoritative status</h2><ul><li><a href={`${sourceRoot}doc/status.txt`}>Boot-tested hardware and emulator configurations</a></li><li><a href={`${sourceRoot}doc/libaes-compatibility.md`}>AES configuration and compatibility matrix</a></li><li><a href={`${sourceRoot}doc/mmu-address-space.txt`}>ARM and m68k memory configuration scope</a></li><li><a href={`${sourceRoot}doc/x86_64-address-space.txt`}>x86-64 address-space model</a></li><li><a href={`${sourceRoot}doc/native-scheduler-plan.txt`}>Native scheduler and fork configuration</a></li><li><a href="https://github.com/kelihlodversson/pTOS/issues/898">External libaes and CUIS port to protected ARM and m68k (#898)</a></li></ul></section>
       <nav class="feature-related" aria-label="Related topics"><a href="/features/">All features &amp; ambitions →</a><a href="/features/portable-architecture/">Portable architecture →</a><a href="/features/userspace-aes/">Userspace AES →</a></nav>
