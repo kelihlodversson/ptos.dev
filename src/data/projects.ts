@@ -8,7 +8,7 @@ export const projects = [
       { title: 'Classic programs, different hosts', text: 'ParaTos emulates the m68000 CPU with Musashi and translates guest system calls into calls to the host operating system. It runs in userspace on Linux and macOS, with a separate native pTOS backend for ARM and x32. It translates operating-system calls rather than emulating an entire Atari ST.' },
       { title: 'The pTOS connection', text: 'On ARM and x32, pTOS can run compatible PRGs through ParaTOS and translate guest calls to native GEMDOS. The native backend supports staged Pexec and forwards directory operations through the host descriptor interface.' },
       { title: 'OrthoTOS on m68k', text: 'OrthoTOS runs classic PRG instructions on the m68k CPU inside a protected process. It translates legacy GEMDOS calls in userspace and can load native VDI and provide selected Line-A drawing operations to guests with a delegated surface.', source: { label: 'PRG interpreter setup in the Programmer’s Reference', url: 'https://docs.ptos.dev/os-variants/ptos/prg-interpreters/' } },
-      { title: 'Current scope', text: 'Compatibility depends on the system calls a program uses. Programs that access hardware directly or patch operating-system trap vectors are outside the intended scope. Guest GEM/AES support remains follow-up work. An optional x32 VDI adapter supports a documented subset of operations.' },
+      { title: 'Guest graphics on pTOS', text: 'On ARM and x32, ParaTOS translates guest VDI calls and bitmap data for native libvdi.so. Compatibility depends on the system calls and hardware assumptions of each program. The full guest GEM/AES environment remains follow-up work.', source: { label: 'ParaTOS userspace VDI integration', url: 'https://github.com/SapionAps/ParaTos/pull/39' } },
     ],
   },
   {
@@ -50,8 +50,8 @@ export const projects = [
       { title: 'Current status', text: 'The repository provides m68k, ARM and x32 build targets. Loading, merging, saving and the monochrome image editor have been exercised on m68k and ARM under pTOS. The port remains unfinished: colour icon variants are preserved with limitations but cannot yet be viewed or edited in colour, and the GUI still uses the older arena-based resource representation.' },
       {
         title: 'x32 integration',
-        text: 'The x32 build uses classic GEMlib bindings with the shared libaes and native VDI runtime. The project’s QEMU regression opens, edits, saves and reloads a resource on the x32 desktop.',
-        source: { label: 'RCS x32 build and regression test', url: 'https://github.com/kelihlodversson/rcs/blob/44de4b30ad72a7cf4245871c2cd66746f133b21b/docs/toolchains.md#x32-ptos-with-libaes' },
+        text: 'The native x32 build uses GEMlib with shared libaes, libvdi and pt/libc. The QEMU regression opens, edits, saves and reopens resources and exercises toolbar redraws, popups and the icon editor on EmuDesk.',
+        source: { label: 'RCS x32 build and regression test', url: 'https://github.com/kelihlodversson/rcs/pull/45' },
       },
     ],
   },
@@ -65,8 +65,8 @@ export const projects = [
       { title: 'At home in GEM', text: 'Built with gemlib and libcmini, TypeShelf runs on m68k with TOS, EmuTOS and pTOS, and on pTOS for ARM, tested under QEMU virt-arm. It works from the classic 320 × 200 screen size upward. Where GDOS supports scalable fonts, it can install TrueType and OpenType files into the configured fonts folder.' },
       {
         title: 'Current development',
-        text: 'An experimental x32 build uses GEMlib with the shared pTOS AES and runtime libraries. Its emulator smoke test covers starting the app, view and window shortcuts, and clean exit. Font browsing and installation on x32 need further VDI support. Search, font removal, printing and bitmap-font installation are still open work.',
-        source: { label: 'TypeShelf x32 build and test scope', url: 'https://github.com/kelihlodversson/TypeShelf/blob/8d876c7d34544f235af82550ffbf90efd10cea18/docs/toolchains.md#x32-ptos' },
+        text: 'The native x32 build uses GEMlib with shared libaes, libvdi and pt/libc. Its QEMU test checks TrueType font discovery and sample rendering, overlapping windows and clean exit. Search, font removal, printing and bitmap-font installation remain open work.',
+        source: { label: 'TypeShelf x32 build and test scope', url: 'https://github.com/kelihlodversson/TypeShelf/pull/69' },
       },
     ],
   },

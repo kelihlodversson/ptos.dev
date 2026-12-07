@@ -17,8 +17,8 @@ const { kind } = Astro.props;
 </figure>}
 {kind === 'aes' && <figure class="feature-diagram">
   <p class="diagram-label">Current x32 userspace AES path</p>
-  <div class="diagram-columns two"><div class="diagram-box"><strong>Application A + libaes.so</strong><span>Own address space</span><span class="diagram-memory">Objects · resources · dialog logic</span></div><div class="diagram-box"><strong>Application B + libaes.so</strong><span>Own address space</span><span class="diagram-memory">Objects · resources · dialog logic</span></div></div>
+  <div class="diagram-columns two"><div class="diagram-box"><strong>Application A</strong><span>libaes.so · libvdi.so</span><span class="diagram-memory">Objects · redraws · rasterization</span></div><div class="diagram-box"><strong>Application B</strong><span>libaes.so · libvdi.so</span><span class="diagram-memory">Objects · redraws · rasterization</span></div></div>
   <p class="diagram-boundary">System calls — validated buffers, explicit ownership</p>
-  <div class="diagram-columns two"><div class="diagram-box diagram-emphasis"><strong>Kernel CUIS</strong><span>Windows · focus · input · ownership</span></div><div class="diagram-box diagram-emphasis"><strong>VDI services</strong><span>Drawing &amp; display access</span></div></div>
-  <figcaption>AES application logic lives in each process, with shared library code. The kernel coordinates shared state. There is no separate AES daemon.</figcaption>
+  <div class="diagram-columns two"><div class="diagram-box diagram-emphasis"><strong>Kernel CUIS</strong><span>Windows · focus · input · ownership</span></div><div class="diagram-box diagram-emphasis"><strong>Kernel CDIS</strong><span>Surface mappings · composition · presentation</span></div></div>
+  <figcaption>Each application draws into its authorized surfaces. The kernel coordinates window visibility and composes the display.</figcaption>
 </figure>}
