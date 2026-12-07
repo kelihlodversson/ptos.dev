@@ -38,7 +38,7 @@ export const features = [
   },
   {
     slug: 'userspace-aes', title: 'Userspace AES', shortTitle: 'AES in userspace',
-    tagline: 'Keep GEM familiar. Move its application logic outward.', status: 'Experimental', scope: 'Opt-in x32 configuration; ARM and m68k are future work', pillar: true, diagram: 'aes', image: 'aes',
+    tagline: 'Keep GEM familiar. Move its application logic outward.', status: 'Experimental', scope: 'Opt-in x32 configuration; ARM and m68k previews', pillar: true, diagram: 'aes', image: 'aes',
     summary: 'The new x32 GUI path places GEM’s Application Environment Services in a shared library inside each application’s own address space. Standard GEM calls remain the application-facing interface. The kernel retains the shared authority needed to coordinate windows, input and process ownership.',
     sections: [
       { title: 'A library, not an AES daemon', text: 'Applications link to libaes.so and use familiar GEM headers and calls such as appl_init, evnt_multi and wind_open. Object trees, resource parsing, dialog behavior and much of the rendering logic stay with the application. There is no separate userspace AES server, and applications do not need to speak the internal kernel protocol directly.' },
@@ -54,7 +54,7 @@ export const features = [
       { label: 'x32 desktop configuration', path: 'configs/pc-x86_64-desktop_defconfig' },
       { label: 'Timer preemption and supported user contexts', path: 'doc/native-timer-preemption.txt' },
     ],
-    related: [{ label: 'x32 desktop screenshot', href: '/features/graphics-fonts/#x32-desktop' }, { label: 'Platform status', href: '/features/platforms/' }, { label: 'Address spaces', href: '/features/address-spaces/' }, { label: 'RCS integration', href: '/apps/rcs/' }],
+    related: [{ label: 'Desktop screenshots', href: '/features/graphics-fonts/#x32-desktop' }, { label: 'Platform status', href: '/features/platforms/' }, { label: 'Address spaces', href: '/features/address-spaces/' }, { label: 'RCS integration', href: '/apps/rcs/' }],
   },
   {
     slug: 'native-applications', title: 'Native applications & ELF', shortTitle: 'Native applications & ELF',
@@ -78,7 +78,7 @@ export const features = [
       { title: 'One userspace renderer', text: 'Libvdi handles workstations, lines, fills, clipping, bitmap copies and text on packed-pixel targets. The kernel VDI and Line-A renderers have been retired. The boot and system console retains its own drawing path.' },
       { title: 'Bitmap and scalable fonts', text: 'Libvdi renders system bitmap fonts and uses shared FreeType for scalable fonts. TypeShelf’s x32 regression checks that GDOS discovers a TrueType face and that its sample renders with the matching glyphs.' },
       { title: 'Protected display access', text: 'Core Display Interface Services (CDIS) provides authorized surface mappings, composition and presentation. The virtual memory system tracks writes to mapped surfaces. CUIS supplies window stacking, visibility and input routing for the desktop.' },
-      { title: 'Platform coverage', text: 'Native workstation and scalable-font tests cover x32, ARM and m68k. EmuDesk exercises the complete graphics stack on x32. ARM and m68k desktop integration and broader planar surface support are separate work.' },
+      { title: 'Platform coverage', text: 'Native workstation and scalable-font tests cover x32, ARM and m68k. EmuDesk exercises the complete graphics stack on x32. The ARM and Falcon screenshots show development builds of the desktop. Broader planar surface support is separate work.' },
     ],
     sources: [{ label: 'Merged userspace VDI and CDIS cutover', url: 'https://github.com/kelihlodversson/pTOS/pull/1129' }, { label: 'Graphics migration inventory and validation', path: 'doc/vdi-cutover.md' }, { label: 'TypeShelf x32 builds and font smoke tests', url: 'https://github.com/kelihlodversson/TypeShelf/pull/69' }],
     related: [{ label: 'VDI Programmer’s Reference', href: 'https://docs.ptos.dev/subsystems/vdi/' }, { label: 'TypeShelf and screenshots', href: '/apps/typeshelf/' }, { label: 'RCS integration', href: '/apps/rcs/' }, { label: 'Userspace AES', href: '/features/userspace-aes/' }],
