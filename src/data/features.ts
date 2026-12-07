@@ -1,4 +1,4 @@
-const sourceRevision = '733058edf2ef9041e82ce64cf9c41b6be9a64e9e';
+const sourceRevision = '8aab9f837f13dbf6ee3b9c976185bff19c96962e';
 export const sourceRoot = `https://github.com/kelihlodversson/pTOS/blob/${sourceRevision}/`;
 export const features = [
   {
@@ -42,10 +42,10 @@ export const features = [
     summary: 'The new x32 GUI path places GEM’s Application Environment Services in a shared library inside each application’s own address space. Standard GEM calls remain the application-facing interface. The kernel retains the shared authority needed to coordinate windows, input and process ownership.',
     sections: [
       { title: 'A library, not an AES daemon', text: 'Applications link to libaes.so and use familiar GEM headers and calls such as appl_init, evnt_multi and wind_open. Object trees, resource parsing, dialog behavior and much of the rendering logic stay with the application. There is no separate userspace AES server, and applications do not need to speak the internal kernel protocol directly.' },
-      { title: 'What stays in the kernel', text: 'CUIS coordinates endpoint identity, window ownership, stacking, focus and input. CDIS supplies shared display surfaces, and GEMDOS provides ordinary process and file handles. Libaes owns GEM messages, layout and launch policy.' },
-      { title: 'What has been exercised', text: 'The current x32 path includes a resident shared-library desktop, standard GEM applications, accessories and RCS resource load/edit/save/reload regression coverage. The earlier typed kernel AES service has been retired on this path.' },
+      { title: 'Window coordination and drawing', text: 'CUIS coordinates window ownership, stacking, focus and input. Libaes handles GEM messages, layout and redraw policy. Applications and libaes draw through libvdi.so into authorized CDIS surfaces, which the kernel composites for display.' },
+      { title: 'What has been exercised', text: 'TypeShelf and RCS run concurrently on x32 EmuDesk. The native regressions cover overlapping windows, scoped redraws, accessories, and editing, saving and reopening an RCS resource.' },
       { title: 'Scheduling in the x32 desktop preset', text: 'The x32 desktop preset enables the experimental libaes stack and uses default-on timer preemption for eligible user contexts. Blocking calls, child waits and explicit yields also hand execution to other runnable tasks. The kernel’s scheduling configuration is shared with headless builds.' },
-      { title: 'The ambition and the limits', text: 'Preserve useful GEM source compatibility while fitting a protected, portable application model. The compatibility inventory records available, partial and missing calls, including MagiC and XaAES extensions. External libaes is experimental, x32-only and off by default. Older flat ARM and m68k images can start kernel AES. The MMU-only images under review boot to EmuCON while the external libaes and CUIS port for those architectures is in development.' },
+      { title: 'The ambition and the limits', text: 'Preserve GEM source compatibility in a protected application model. The compatibility inventory records available, partial and missing calls, including MagiC and XaAES extensions. The external desktop is experimental and opt-in on x32. ARM and m68k boot to EmuCON while their external libaes and CUIS integration is in development.' },
     ],
     sources: [
       { label: 'Userspace AES and the CUIS ownership boundary', path: 'doc/cuis.txt' },
@@ -54,7 +54,7 @@ export const features = [
       { label: 'x32 desktop configuration', path: 'configs/pc-x86_64-desktop_defconfig' },
       { label: 'Timer preemption and supported user contexts', path: 'doc/native-timer-preemption.txt' },
     ],
-    related: [{ label: 'Platform status', href: '/features/platforms/' }, { label: 'Address spaces', href: '/features/address-spaces/' }, { label: 'RCS integration', href: '/apps/rcs/' }],
+    related: [{ label: 'x32 desktop screenshot', href: '/features/graphics-fonts/#x32-desktop' }, { label: 'Platform status', href: '/features/platforms/' }, { label: 'Address spaces', href: '/features/address-spaces/' }, { label: 'RCS integration', href: '/apps/rcs/' }],
   },
   {
     slug: 'native-applications', title: 'Native applications & ELF', shortTitle: 'Native applications & ELF',
@@ -72,16 +72,16 @@ export const features = [
   },
   {
     slug: 'graphics-fonts', title: 'Graphics & fonts', shortTitle: 'Graphics & fonts',
-    tagline: 'Classic GEM, on a broader canvas.', status: 'Experimental', scope: 'Renderer and font capabilities vary by target', pillar: false, diagram: '', image: 'fonts',
-    summary: 'pTOS is extending VDI from classic planar graphics toward portable framebuffer rendering, truecolor output and scalable fonts. The aim is to retain GEM’s drawing model while letting the display backend describe the real screen instead of assuming Atari hardware.',
+    tagline: 'Classic GEM, on a broader canvas.', status: 'Experimental', scope: 'Native truecolor rendering on x32, ARM and m68k', pillar: false, diagram: '', image: 'x32-desktop',
+    summary: 'GEM applications draw in userspace through libvdi.so. On the x32 desktop, pTOS composites each window’s surface for display, so applications can render independently while keeping familiar GEM drawing calls.',
     sections: [
-      { title: 'Describe the screen, share the renderer', text: 'Classic Atari displays use interleaved bitplanes; many newer devices expose packed-pixel framebuffers. The portable display direction uses explicit mode information such as resolution, pitch, pixel layout and colour format, allowing shared VDI code to choose an appropriate backend.' },
-      { title: 'Text beyond one bitmap size', text: 'The source integrates FreeType for scalable fonts on selected configurations. TypeShelf demonstrates font families, adjustable specimens and character browsing on pTOS with its built-in scalable-font support. Available formats, GDOS behavior and font operations still depend on the running build.' },
-      { title: 'Protected display access', text: 'Native applications can link libvdi.so and draw through device workstations in userspace. CDIS supplies shareable packed-pixel surfaces on m68k, ARM and x32. On x32, CUIS can compose those surfaces for the desktop. Driver, drawing and scanout support vary by configuration.' },
-      { title: 'The ambition', text: 'Develop a consistent GEM graphics environment across planar and truecolor displays, with readable text and portable rendering. The source still documents ongoing work in renderer coverage and hardware validation; not every drawing operation, screen format or physical framebuffer is equally mature.' },
+      { title: 'One userspace renderer', text: 'Libvdi handles workstations, lines, fills, clipping, bitmap copies and text on packed-pixel targets. The kernel VDI and Line-A renderers have been retired. The boot and system console retains its own drawing path.' },
+      { title: 'Bitmap and scalable fonts', text: 'Libvdi renders system bitmap fonts and uses shared FreeType for scalable fonts. TypeShelf’s x32 regression checks that GDOS discovers a TrueType face and that its sample renders with the matching glyphs.' },
+      { title: 'Protected display access', text: 'Core Display Interface Services (CDIS) provides authorized surface mappings, composition and presentation. The virtual memory system tracks writes to mapped surfaces. CUIS supplies window stacking, visibility and input routing for the desktop.' },
+      { title: 'Platform coverage', text: 'Native workstation and scalable-font tests cover x32, ARM and m68k. EmuDesk exercises the complete graphics stack on x32. ARM and m68k desktop integration and broader planar surface support are separate work.' },
     ],
-    sources: [{ label: 'Graphics architecture and current renderer work', path: 'readme.md' }, { label: 'CDIS surfaces and native VDI drivers', path: 'doc/cdis.txt' }, { label: 'Font and dependency origins', path: 'doc/license.txt' }],
-    related: [{ label: 'VDI Programmer’s Reference', href: 'https://docs.ptos.dev/subsystems/vdi/' }, { label: 'TypeShelf and screenshots', href: '/apps/typeshelf/' }, { label: 'Userspace AES', href: '/features/userspace-aes/' }],
+    sources: [{ label: 'Merged userspace VDI and CDIS cutover', url: 'https://github.com/kelihlodversson/pTOS/pull/1129' }, { label: 'Graphics migration inventory and validation', path: 'doc/vdi-cutover.md' }, { label: 'TypeShelf x32 builds and font smoke tests', url: 'https://github.com/kelihlodversson/TypeShelf/pull/69' }],
+    related: [{ label: 'VDI Programmer’s Reference', href: 'https://docs.ptos.dev/subsystems/vdi/' }, { label: 'TypeShelf and screenshots', href: '/apps/typeshelf/' }, { label: 'RCS integration', href: '/apps/rcs/' }, { label: 'Userspace AES', href: '/features/userspace-aes/' }],
   },
   {
     slug: 'tos-gem', title: 'TOS & GEM compatibility', shortTitle: 'TOS & GEM compatibility',
