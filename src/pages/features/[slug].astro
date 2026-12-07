@@ -28,6 +28,18 @@ const reviewDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZon
         <a href="/images/features/x32-typeshelf-and-rcs.png"><img src="/images/features/x32-typeshelf-and-rcs.png" width="1280" height="800" alt="TypeShelf displaying DejaVu font samples in front of an RCS window with GEM dialog, menu and alert resource trees." /></a>
         <figcaption><a href="/apps/typeshelf/">TypeShelf</a> and <a href="/apps/rcs/">RCS</a> running at the same time on the x32 EmuDesk desktop in QEMU at 1280 × 800. Select the screenshot to view it at full size.</figcaption>
       </figure>}
+      {feature.image === 'x32-desktop' && <section aria-labelledby="desktop-previews-title">
+        <h2 id="desktop-previews-title">ARM and Falcon desktop previews</h2>
+        <p>These emulator captures use the ARM and m68k desktop port. The Falcon capture also uses local changes to enable VIDEL truecolor scanout on the ROM build. <a href="https://github.com/kelihlodversson/pTOS/pull/1131">Follow the desktop port on GitHub.</a></p>
+        <figure class="feature-screenshot" id="arm-desktop">
+          <a href="/images/features/arm-typeshelf-and-rcs.png"><img src="/images/features/arm-typeshelf-and-rcs.png" width="1280" height="800" loading="lazy" alt="EmuDesk on ARM with TypeShelf showing system and DejaVu font samples over the RCS resource editor." /></a>
+          <figcaption>TypeShelf and RCS running together on a QEMU Cortex-A7 at 1280 × 800.</figcaption>
+        </figure>
+        <figure class="feature-screenshot" id="hatari-desktop">
+          <a href="/images/features/hatari-typeshelf-and-rcs.png"><img src="/images/features/hatari-typeshelf-and-rcs.png" width="644" height="480" loading="lazy" alt="EmuDesk on an emulated Falcon with TypeShelf showing system and DejaVu font samples over the RCS resource editor." /></a>
+          <figcaption>TypeShelf and RCS running together on a 68040 Falcon in Hatari with a 640 × 480 desktop.</figcaption>
+        </figure>
+      </section>}
       <div class="project-sections">{feature.sections.map(section => <section><h2>{section.title}</h2><p>{section.text}</p></section>)}</div>
       {issues.length > 0 && <section class="feature-work" aria-labelledby="feature-work-title">
         <p class="eyebrow">Follow the work</p>
