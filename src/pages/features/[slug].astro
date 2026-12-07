@@ -40,6 +40,10 @@ const reviewDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZon
           <figcaption>TypeShelf and RCS running together on a 68040 Falcon in Hatari with a 640 × 480 desktop.</figcaption>
         </figure>
       </section>}
+      {feature.slug === 'tos-gem' && <figure class="feature-screenshot" id="x32-gbe">
+        <a href="/images/features/x32-gbe-editor.png"><img src="/images/features/x32-gbe-editor.png" width="1280" height="800" loading="lazy" alt="The classic GFA-Basic Editor running on x32 EmuDesk with a PRINT statement typed into an untitled file." /></a>
+        <figcaption>The classic GFA-Basic Editor (GBE) launched from EmuDesk in x32 QEMU. This development build of <a href="https://github.com/SapionAps/ParaTos/pull/41">ParaTOS</a> ran the original m68k executable and accepted keyboard input after the license dialog.</figcaption>
+      </figure>}
       <div class="project-sections">{feature.sections.map(section => <section><h2>{section.title}</h2><p>{section.text}</p></section>)}</div>
       {issues.length > 0 && <section class="feature-work" aria-labelledby="feature-work-title">
         <p class="eyebrow">Follow the work</p>
