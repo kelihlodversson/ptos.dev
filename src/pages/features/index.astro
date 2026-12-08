@@ -12,7 +12,7 @@ import { features } from '../../data/features';
         <p class="eyebrow">The familiar, taken further</p>
         <h1>Features <span>&amp; Ambitions</span></h1>
         <p class="feature-lead">Portable across processors. Separate address spaces. GEM application services in userspace.</p>
-        <p>These are central directions in pTOS: carrying a familiar environment forward while rethinking the architecture beneath it. Some foundations are already in use; newer paths are experimental and depend on the target and build configuration.</p>
+        <p>Every current kernel uses an MMU and the XFS filesystem interface. The desktop profiles bring userspace GEM to x32 UEFI and QEMU ARM and m68k. Hardware and application compatibility depend on the target and build configuration.</p>
       </div>
       <nav class="feature-pillars" aria-label="Core architectural directions">
         {features.filter(feature => feature.pillar).map((feature, index) => <a href={`/features/${feature.slug}/`}><span class="pillar-number" aria-hidden="true">0{index + 1}</span><span>{feature.shortTitle}</span><span aria-hidden="true">→</span></a>)}

@@ -5,10 +5,10 @@ export const projects = [
     summary: 'Run compatible m68k TOS programs through ParaTOS emulation or OrthoTOS native execution.',
     repository: 'https://github.com/SapionAps/ParaTos',
     sections: [
-      { title: 'Classic programs, different hosts', text: 'ParaTos emulates the m68000 CPU with Musashi and translates guest system calls into calls to the host operating system. It runs in userspace on Linux and macOS, with a separate native pTOS backend for ARM and x32. It translates operating-system calls rather than emulating an entire Atari ST.' },
-      { title: 'The pTOS connection', text: 'On ARM and x32, pTOS can run compatible PRGs through ParaTOS and translate guest calls to native GEMDOS. The native backend supports staged Pexec and forwards directory operations through the host descriptor interface.' },
-      { title: 'OrthoTOS on m68k', text: 'OrthoTOS runs classic PRG instructions on the m68k CPU inside a protected process. It translates legacy GEMDOS calls in userspace and can load native VDI and provide selected Line-A drawing operations to guests with a delegated surface.', source: { label: 'PRG interpreter setup in the Programmer’s Reference', url: 'https://docs.ptos.dev/os-variants/ptos/prg-interpreters/' } },
-      { title: 'Guest graphics on pTOS', text: 'On ARM and x32, ParaTOS translates guest VDI calls and bitmap data for native libvdi.so. Compatibility depends on the system calls and hardware assumptions of each program. The full guest GEM/AES environment remains follow-up work.', source: { label: 'ParaTOS userspace VDI integration', url: 'https://github.com/SapionAps/ParaTos/pull/39' } },
+      { title: 'Classic programs, different hosts', text: 'ParaTOS emulates the m68000 CPU with Musashi and translates guest system calls into host calls. The Linux and macOS backend runs compatible command-line programs. A separate native pTOS backend runs on ARM and x32. Programs that depend on direct Atari hardware access may be incompatible.' },
+      { title: 'Launching PRGs on pTOS', text: 'Configure a binfmt rule to launch classic PRGs through para.tos on ARM and x32. ParaTOS handles staged Pexec, passes native launches to Pexecve and uses the host directory descriptor interface.' },
+      { title: 'OrthoTOS on m68k', text: 'The same repository builds ortho.tos, which runs classic PRG instructions on the native m68k CPU in a protected process. It dispatches legacy GEMDOS calls through libcmpt where applicable and routes classic AES, VDI and selected Line-A operations to the matching native libraries.', source: { label: 'PRG interpreter setup in the Programmer’s Reference', url: 'https://docs.ptos.dev/os-variants/ptos/prg-interpreters/' } },
+      { title: 'Guest GEM on ARM and x32', text: 'With PARATOS_GUEST_AES enabled, para.tos embeds libaes.img, a fixed-address m68000 AES build. AES objects and callbacks run in the emulator. ParaTOS translates guest VDI parameters and bitmaps for native libvdi.so and connects the guest windows and input to CUIS. This path ran the original m68k GFA-Basic Editor from x32 EmuDesk.', source: { label: 'ParaTOS native backend and guest AES setup', url: 'https://github.com/SapionAps/ParaTos/blob/5cee4142dcc07f66e2ec77b88e949139b1692a30/host/ptos/README.txt#classic-gem-applications' } },
     ],
   },
   {
@@ -18,12 +18,12 @@ export const projects = [
     repository: 'https://github.com/kelihlodversson/pTOS-toolchain',
     sections: [
       { title: 'A shared development kit', text: 'The pTOS toolchain brings together target-specific GCC and GNU Binutils builds, libgcc, pt/libc headers and libraries, and program startup objects. It provides a consistent starting point for building native C applications and the operating-system kernel.' },
-      { title: 'Three target families', text: 'The SDK covers m68k ELF32 and MiNT PRG+ELF, ARM ELF32, and x86-64 using the x32 ABI for applications. The x86-64 toolchain also provides an LP64 mode for freestanding kernel work. Architecture and calling-convention choices must match the libraries and startup objects used by an application.' },
+      { title: 'Three target families', text: 'The SDK covers m68k ELF32 and MiNT PRG+ELF, ARM hard-float ELF32, and x32 for applications on x86-64. The x86-64 toolchain also provides an LP64 mode for freestanding kernel work. Match the target calling convention to the libraries and startup objects used by the application.' },
       { title: 'Ready to install', text: 'The stable SDK is available through the signed pTOS APT repository on Ubuntu and a Homebrew tap on macOS. Install all three targets together or choose a single SDK below. Source builds remain available for custom compiler versions.' },
       {
         title: 'Freestanding C++',
-        text: 'Current source builds include g++ for m68k, ARM and x32. They use pt/libc for the C library and support freestanding C++ code that can run without libstdc++ or a C++ runtime.',
-        source: { label: 'Freestanding C++ build instructions', url: 'https://github.com/kelihlodversson/pTOS-toolchain/blob/c68b2b01ef8f0e440673931f590ab6a89ac5103b/README.md#compile-freestanding-c' },
+        text: 'SDK v1.0.4 includes g++ for m68k, ARM and x32. It supports freestanding C++ code that can run without libstdc++ or a C++ runtime.',
+        source: { label: 'Freestanding C++ build instructions', url: 'https://github.com/kelihlodversson/pTOS-toolchain/blob/v1.0.4/README.md#compile-freestanding-c' },
       },
     ],
   },
@@ -33,10 +33,10 @@ export const projects = [
     summary: 'On m68k, ARM and x32, pt/libc supplies the C headers, library functions and startup code that takes a program from launch to main().',
     repository: 'https://github.com/kelihlodversson/pt-libc',
     sections: [
-      { title: 'What the toolchain links', text: 'When you build a C application with the current pTOS-toolchain sources, GCC links the startup object and libc.a for your target automatically. The startup code passes control to main(), and the library provides the C functions and GEMDOS bindings your program calls.' },
-      { title: 'Classic Atari applications', text: 'pt/libc grew out of FreeMiNT’s libcmini and still supports classic m68k GEMDOS programs. Its small footprint is useful for those programs as well as native pTOS applications.' },
-      { title: 'Native directories and legacy bindings', text: 'The current library reads batches of UTF-8 directory records through Dreadents. Compatibility bindings supply the historical MiNT directory and DTA calls for existing source and for PRGs launched by OrthoTOS.', source: { label: 'pt/libc Programmer’s Reference', url: 'https://docs.ptos.dev/os-variants/ptos/pt-libc/' } },
-      { title: 'Migrating from libcmini', text: 'If your build names the archive explicitly, change libcmini.a to libc.a. If it uses linker options, change -lcmini to -lc. SDK v1.0.3 still uses the old name. Current builds also provide libc.so and the matching GEMDOS compatibility library libcmpt.so.' },
+      { title: 'What the SDK links', text: 'The pTOS SDK v1.0.4 compiler supplies the matching startup object and libc.a for regular C application links. For native shared ELF builds, pt/libc also provides libc.so and libcmpt.so, with separate fastcall variants on m68k.' },
+      { title: 'Classic Atari applications', text: 'pt/libc grew out of FreeMiNT’s libcmini. The m68k archive supports classic PRGs and falls back to MiNT directory handles or GEMDOS searches when Dreadents is unavailable, and to Pexec when Pexecve is unavailable. The shared ELF library and ARM and x32 archives use the native directory and launch APIs directly.' },
+      { title: 'Native directories and legacy bindings', text: 'The library reads batches of UTF-8 directory records through Dreadents. A forked child that inherits a directory receives an independent position starting at the same entry. OrthoTOS uses libcmpt.so to implement classic MiNT directory and GEMDOS DTA calls in userspace.', source: { label: 'pt/libc directory searches and runtime conventions', url: 'https://github.com/kelihlodversson/pt-libc/blob/2ea52d21c251d142b964612d72c60cca3f94010b/README.md#directory-searches' } },
+      { title: 'Migrating from libcmini', text: 'Change explicit archive references from libcmini.a to libc.a and linker options from -lcmini to -lc. For shared builds, install the matching libraries next to LD.SO in the target’s GEMSYS library directory.' },
     ],
   },
   {
@@ -45,12 +45,12 @@ export const projects = [
     summary: 'Porting and developing the Resource Construction Set: a native editor for GEM dialogs, menus, alerts and icons.',
     repository: 'https://github.com/kelihlodversson/rcs',
     sections: [
-      { title: 'Resource Construction Set', text: 'RCS edits the resource trees that give GEM applications their dialogs, menus, alerts and icons, saving them as .RSC files with companion object-name files. This project starts from the original Digital Research code released by Caldera and brings it to a modern build using gemlib and libcmini.' },
+      { title: 'Resource Construction Set', text: 'RCS edits the resource trees that give GEM applications their dialogs, menus, alerts and icons, saving them as .RSC files with companion object-name files. This project ports the original Digital Research code released by Caldera using GEMlib bindings and the C runtime for each target.' },
       { title: 'A port, and a foundation for more', text: 'The work goes beyond rebuilding the original editor. A separate resource library reads and writes classic Atari resource files using native in-memory objects. The host-side rcs-cli tool can inspect, convert and edit resources, including importing and exporting icon and bitmap data. Migration of the GUI to the new resource model is ongoing.' },
       { title: 'Current status', text: 'The repository provides m68k, ARM and x32 build targets. Loading, merging, saving and the monochrome image editor have been exercised on m68k and ARM under pTOS. The port remains unfinished: colour icon variants are preserved with limitations but cannot yet be viewed or edited in colour, and the GUI still uses the older arena-based resource representation.' },
       {
         title: 'x32 integration',
-        text: 'The native x32 build uses GEMlib with shared libaes, libvdi and pt/libc. The QEMU regression opens, edits, saves and reopens resources and exercises toolbar redraws, popups and the icon editor on EmuDesk.',
+        text: 'The native x32 build uses GEMlib with shared libaes, libvdi and pt/libc. The QEMU regression opens, edits, saves and reopens resources on EmuDesk and compares a saved resource against golden output. It also exercises toolbar redraws, popups and the icon editor.',
         source: { label: 'RCS x32 build and regression test', url: 'https://github.com/kelihlodversson/rcs/pull/45' },
       },
     ],
@@ -62,10 +62,10 @@ export const projects = [
     repository: 'https://github.com/kelihlodversson/TypeShelf',
     sections: [
       { title: 'Fonts, at a glance', text: 'TypeShelf groups the fonts installed by VDI/GDOS into families and styles. Browse an icon overview, compare sample text, inspect a list of families or open a specimen with a character preview. Multiple windows and adjustable preview sizes make it easier to explore a font collection.' },
-      { title: 'At home in GEM', text: 'Built with gemlib and libcmini, TypeShelf runs on m68k with TOS, EmuTOS and pTOS, and on pTOS for ARM, tested under QEMU virt-arm. It works from the classic 320 × 200 screen size upward. Where GDOS supports scalable fonts, it can install TrueType and OpenType files into the configured fonts folder.' },
+      { title: 'At home in GEM', text: 'TypeShelf uses GEMlib and builds for m68k TOS, EmuTOS and pTOS, as well as ARM and x32 pTOS. It works from the classic 320 × 200 screen size upward. Where GDOS supports scalable fonts, TypeShelf can install TrueType and OpenType files into the configured fonts folder.' },
       {
         title: 'Current development',
-        text: 'The native x32 build uses GEMlib with shared libaes, libvdi and pt/libc. Its QEMU test checks TrueType font discovery and sample rendering, overlapping windows and clean exit. Search, font removal, printing and bitmap-font installation remain open work.',
+        text: 'The native x32 build uses shared libaes, libvdi and pt/libc. Its QEMU test covers TrueType font discovery, sample rendering, overlapping windows and clean exit. The x32 build is available as a CI artifact. Published release archives cover m68k and ARM. Search, font removal, printing and bitmap-font installation remain open work.',
         source: { label: 'TypeShelf x32 build and test scope', url: 'https://github.com/kelihlodversson/TypeShelf/pull/69' },
       },
     ],

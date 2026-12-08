@@ -128,25 +128,29 @@ route uses `src/components/FeatureDiagram.astro` for responsive HTML/CSS diagram
 no diagram runtime or client JavaScript is shipped. `features/platforms.astro`
 keeps the main architecture/configuration comparison in one place.
 
-Technical content was reviewed against pTOS source revision
-`4b974eb10026f5f251a9dc1ad341031158cdfde5` on 2026-11-26, particularly
-`doc/native-scheduler-plan.txt`, `doc/native-timer-preemption.txt`,
-`doc/exec-replacement.txt`, `doc/libaes-compatibility.md`, and `doc/status.txt`.
-Update `sourceRevision` in `src/data/features.ts` when rechecking the evidence
-links against a newer revision.
-Some documents retain historical design material: the current libaes inventory
-is the authority for its API and configuration scope, not the retired typed
-kernel AES service. Keep userspace AES's x32-only status and the GUI limits of
-protected ARM/m68k configurations explicit when updating content.
+All site pages were reviewed on 2026-12-08 against these default-branch revisions.
+
+| Repository | Revision |
+| --- | --- |
+| pTOS | [`ec21a5888403f3da9677daca3dea697b85a3ad59`](https://github.com/kelihlodversson/pTOS/commit/ec21a5888403f3da9677daca3dea697b85a3ad59) |
+| pt/libc | [`2ea52d21c251d142b964612d72c60cca3f94010b`](https://github.com/kelihlodversson/pt-libc/commit/2ea52d21c251d142b964612d72c60cca3f94010b) |
+| ParaTOS | [`5cee4142dcc07f66e2ec77b88e949139b1692a30`](https://github.com/SapionAps/ParaTos/commit/5cee4142dcc07f66e2ec77b88e949139b1692a30) |
+
+Update `sourceRevision` in `src/data/features.ts` after rechecking the evidence
+links. Use `doc/native-targets.txt` for current boot profiles and
+`doc/libaes-compatibility.md` for the native AES API. Use the ParaTOS backend
+documentation for emulated AES. The ARM and m68k desktop profiles target QEMU.
+The Falcon screenshot uses a local truecolor ROM build. Standard Atari, Amiga
+and Raspberry Pi release profiles boot EmuCON.
 
 The platform page documents the pTOS 1.0 target policy in kernel issue #644.
 The platform page links to the maintained target matrix and to the archived
 pre-cutover source at the kernel repository’s `last-non-mmu` tag.
 
-`public/images/features/libaes-objects.png` is the unchanged source screenshot
-from pTOS's `doc/screenshots/`; its feature page credits that source. The fonts
-page reuses TypeShelf's original specimen screenshot. Diagrams are conceptual
-ownership/architecture explanations, not hardware or memory-layout screenshots.
+`public/images/features/libaes-objects.png` comes from pTOS's
+`doc/screenshots/`. The graphics feature page shows TypeShelf and RCS on x32,
+ARM and Falcon. The compatibility page shows GFA-Basic Editor via ParaTOS on
+x32. The TypeShelf page preserves the original project screenshots.
 `src/components/SiteHeader.astro` provides shared site navigation.
 
 Feature detail pages also list curated open tracker items under **Planned &

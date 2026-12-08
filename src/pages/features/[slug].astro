@@ -30,7 +30,7 @@ const reviewDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZon
       </figure>}
       {feature.image === 'x32-desktop' && <section aria-labelledby="desktop-previews-title">
         <h2 id="desktop-previews-title">ARM and Falcon desktop previews</h2>
-        <p>These emulator captures use the ARM and m68k desktop port. The Falcon capture also uses local changes to enable VIDEL truecolor scanout on the ROM build. <a href="https://github.com/kelihlodversson/pTOS/pull/1131">Follow the desktop port on GitHub.</a></p>
+        <p>These emulator captures use the merged ARM and m68k desktop port. The Falcon capture also uses local ROM changes for VIDEL truecolor scanout. Standard Atari release profiles start EmuCON. <a href="https://github.com/kelihlodversson/pTOS/pull/1131">ARM and m68k desktop port</a></p>
         <figure class="feature-screenshot" id="arm-desktop">
           <a href="/images/features/arm-typeshelf-and-rcs.png"><img src="/images/features/arm-typeshelf-and-rcs.png" width="1280" height="800" loading="lazy" alt="EmuDesk on ARM with TypeShelf showing system and DejaVu font samples over the RCS resource editor." /></a>
           <figcaption>TypeShelf and RCS running together on a QEMU Cortex-A7 at 1280 × 800.</figcaption>
@@ -42,7 +42,7 @@ const reviewDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZon
       </section>}
       {feature.slug === 'tos-gem' && <figure class="feature-screenshot" id="x32-gbe">
         <a href="/images/features/x32-gbe-editor.png"><img src="/images/features/x32-gbe-editor.png" width="1280" height="800" loading="lazy" alt="The classic GFA-Basic Editor running on x32 EmuDesk with a PRINT statement typed into an untitled file." /></a>
-        <figcaption>The classic GFA-Basic Editor (GBE) launched from EmuDesk in x32 QEMU. This development build of <a href="https://github.com/SapionAps/ParaTos/pull/41">ParaTOS</a> ran the original m68k executable and accepted keyboard input after the license dialog.</figcaption>
+        <figcaption>The original m68k GFA-Basic Editor (GBE) launched from EmuDesk in x32 QEMU. ParaTOS ran its guest AES interface and accepted keyboard input after the license dialog. <a href="https://github.com/SapionAps/ParaTos/pull/41">Merged ParaTOS guest AES support</a></figcaption>
       </figure>}
       <div class="project-sections">{feature.sections.map(section => <section><h2>{section.title}</h2><p>{section.text}</p></section>)}</div>
       {issues.length > 0 && <section class="feature-work" aria-labelledby="feature-work-title">
