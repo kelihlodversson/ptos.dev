@@ -16,7 +16,7 @@ const { kind } = Astro.props;
   <figcaption>Private mappings can use the same virtual address in different processes. Clean library pages may be shared; this diagram shows ownership boundaries, not physical memory layout.</figcaption>
 </figure>}
 {kind === 'aes' && <figure class="feature-diagram">
-  <p class="diagram-label">Current x32 userspace AES path</p>
+  <p class="diagram-label">Native userspace AES on x32, ARM and m68k</p>
   <div class="diagram-columns two"><div class="diagram-box"><strong>Application A</strong><span>libaes.so · libvdi.so</span><span class="diagram-memory">Objects · redraws · rasterization</span></div><div class="diagram-box"><strong>Application B</strong><span>libaes.so · libvdi.so</span><span class="diagram-memory">Objects · redraws · rasterization</span></div></div>
   <p class="diagram-boundary">System calls — validated buffers, explicit ownership</p>
   <div class="diagram-columns two"><div class="diagram-box diagram-emphasis"><strong>Kernel CUIS</strong><span>Windows · focus · input · ownership</span></div><div class="diagram-box diagram-emphasis"><strong>Kernel CDIS</strong><span>Surface mappings · composition · presentation</span></div></div>

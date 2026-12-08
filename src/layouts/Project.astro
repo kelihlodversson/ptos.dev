@@ -28,7 +28,7 @@ const { project } = Astro.props;
       {project.slug === 'toolchain' && <ToolchainInstall />}
       {project.slug === 'typeshelf' && <section class="screenshots" aria-labelledby="screenshots-title">
         <p class="eyebrow">Inside the app</p><h2 id="screenshots-title">TypeShelf on pTOS</h2>
-        <p class="screenshot-context">Original project screenshots from pTOS under QEMU virt-arm, with built-in scalable fonts in 32-bit colour.</p>
+        <p class="screenshot-context">Original project screenshots from an earlier pTOS build under QEMU virt-arm, showing scalable fonts in 32-bit colour. <a href="/features/graphics-fonts/#arm-desktop">See TypeShelf and RCS on the userspace ARM desktop.</a></p>
         <figure><a href="/images/typeshelf/screenshot-icons.png"><img src="/images/typeshelf/screenshot-icons.png" width="804" height="260" loading="lazy" alt="TypeShelf on pTOS showing installed font families in its Icons overview." /></a><figcaption>Icons view — browse installed fonts by family.</figcaption></figure>
         <figure><a href="/images/typeshelf/screenshot-specimen.png"><img src="/images/typeshelf/screenshot-specimen.png" width="804" height="604" loading="lazy" alt="TypeShelf on pTOS displaying a font specimen and its character grid." /></a><figcaption>Specimen view — preview a typeface and explore its characters.</figcaption></figure>
         <p class="image-credit">Screenshots from the <a href="https://github.com/kelihlodversson/TypeShelf#screenshots">TypeShelf repository</a>.</p>
