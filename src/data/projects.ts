@@ -25,6 +25,11 @@ export const projects = [
         text: 'SDK v1.0.4 includes g++ for m68k, ARM and x32. It supports freestanding C++ code that can run without libstdc++ or a C++ runtime.',
         source: { label: 'Freestanding C++ build instructions', url: 'https://github.com/kelihlodversson/pTOS-toolchain/blob/v1.0.4/README.md#compile-freestanding-c' },
       },
+      {
+        title: 'Native file descriptors',
+        text: 'The pTOS 1.0 descriptor ABI uses signed 32-bit file descriptors on m68k, ARM and x32. Native applications keep the usual GEMDOS function names and must be rebuilt with a matching pt/libc SDK. Classic TOS and MiNT binaries running through OrthoTOS or ParaTOS retain the legacy GEMDOS calling convention and can use file descriptors up to 32767.',
+        source: { label: 'Native GEMDOS descriptor ABI and migration details', url: 'https://github.com/kelihlodversson/pTOS/pull/1155' },
+      },
     ],
   },
   {
