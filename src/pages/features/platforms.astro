@@ -2,14 +2,14 @@
 import Layout from '../../layouts/Layout.astro';
 import { sourceRoot } from '../../data/features';
 ---
-<Layout title="Platform & configuration status | pTOS" description="How pTOS features differ between m68k, ARM and x86-64 configurations: boot evidence, private address spaces and the available AES paths.">
+<Layout title="Platform & configuration status | pt/OS" description="How pt/OS features differ between m68k, ARM and x86-64 configurations: boot evidence, private address spaces and the available AES paths.">
   <div class="site-shell">
     <main id="main" class="project-page feature-detail">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/features/">Features &amp; Ambitions</a></nav>
       <div class="project-intro">
         <p class="eyebrow">Features &amp; Ambitions</p>
         <h1>Platform &amp; configuration status</h1>
-        <p class="project-summary">The current pTOS development kernel targets machines with a supported memory management unit (MMU). The kernel uses it to give processes private address spaces. <a href="https://github.com/kelihlodversson/pTOS/pull/1107">Read the merged kernel change.</a></p>
+        <p class="project-summary">The current pt/OS development kernel targets machines with a supported memory management unit (MMU). The kernel uses it to give processes private address spaces. <a href="https://github.com/kelihlodversson/pTOS/pull/1107">Read the merged kernel change.</a></p>
       </div>
       <section class="platform-comparison" aria-labelledby="platform-table-title">
         <h2 id="platform-table-title">Native development targets</h2>
@@ -36,8 +36,8 @@ import { sourceRoot } from '../../data/features';
         <section id="classic-machines">
           <h2>Classic machines and programs</h2>
           <div>
-            <p>For an Atari ST, STe, Mega ST or Mega STe, EmuTOS continues to support the original hardware. The pre-cutover pTOS source also contains the flat Atari, Amiga, ARM and ColdFire builds. <a href="https://emutos.sourceforge.io/">EmuTOS</a> · <a href="https://github.com/kelihlodversson/pTOS/tree/last-non-mmu">Last non-MMU pTOS source (last-non-mmu)</a></p>
-            <p>pTOS loads native ELF programs. ParaTOS runs classic PRGs on supported m68k machines and emulates compatible m68k programs on ARM and x32. <a href="/projects/paratos/">ParaTOS compatibility</a></p>
+            <p>For an Atari ST, STe, Mega ST or Mega STe, EmuTOS continues to support the original hardware. The pre-cutover pt/OS source also contains the flat Atari, Amiga, ARM and ColdFire builds. <a href="https://emutos.sourceforge.io/">EmuTOS</a> · <a href="https://github.com/kelihlodversson/pTOS/tree/last-non-mmu">Last non-MMU pt/OS source (last-non-mmu)</a></p>
+            <p>pt/OS loads native ELF programs. ParaTOS runs classic PRGs on supported m68k machines and emulates compatible m68k programs on ARM and x32. <a href="/projects/paratos/">ParaTOS compatibility</a></p>
           </div>
         </section>
         <section>
@@ -49,6 +49,6 @@ import { sourceRoot } from '../../data/features';
       <section class="feature-evidence" aria-labelledby="platform-sources"><h2 id="platform-sources">Authoritative status</h2><ul><li><a href={`${sourceRoot}doc/status.txt`}>Boot-tested hardware and emulator configurations</a></li><li><a href={`${sourceRoot}doc/libaes-compatibility.md`}>AES configuration and compatibility matrix</a></li><li><a href={`${sourceRoot}doc/mmu-address-space.txt`}>ARM and m68k memory configuration scope</a></li><li><a href={`${sourceRoot}doc/x86_64-address-space.txt`}>x86-64 address-space model</a></li><li><a href={`${sourceRoot}doc/native-scheduler-plan.txt`}>Native scheduler configuration</a></li><li><a href={`${sourceRoot}doc/fork.txt`}>Pfork and Pvfork compatibility</a></li><li><a href="https://github.com/kelihlodversson/pTOS/pull/1131">Merged ARM and m68k desktop port</a></li></ul></section>
       <nav class="feature-related" aria-label="Related topics"><a href="/features/">All features &amp; ambitions →</a><a href="/features/portable-architecture/">Portable architecture →</a><a href="/features/userspace-aes/">Userspace AES →</a></nav>
     </main>
-    <footer><p>pTOS is derived from <a href="https://github.com/emutos/emutos">EmuTOS</a>.</p><a href="/">Back to pTOS</a></footer>
+    <footer><p>pt/OS is derived from <a href="https://github.com/emutos/emutos">EmuTOS</a>.</p><a href="/">Back to pt/OS</a></footer>
   </div>
 </Layout>

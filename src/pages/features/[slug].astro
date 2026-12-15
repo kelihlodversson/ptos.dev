@@ -10,7 +10,7 @@ const { feature } = Astro.props;
 const issues = featureIssues[feature.slug] ?? [];
 const reviewDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(issuesReviewedAt));
 ---
-<Layout title={`${feature.title} | Features & Ambitions | pTOS`} description={feature.summary}>
+<Layout title={`${feature.title} | Features & Ambitions | pt/OS`} description={feature.summary}>
   <div class="site-shell">
     <main id="main" class="project-page feature-detail">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/features/">Features &amp; Ambitions</a></nav>
@@ -54,10 +54,10 @@ const reviewDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZon
         </li>)}</ul>
         <p class="issue-review">Status checked <time datetime={issuesReviewedAt}>{reviewDate}</time>. GitHub has the latest status and discussion.</p>
       </section>}
-      {feature.image === 'aes' && <figure class="feature-screenshot"><a href="/images/features/libaes-objects.png"><img src="/images/features/libaes-objects.png" width="1280" height="800" loading="lazy" alt="pTOS libaes object-rendering demonstration showing classic GEM buttons, object states and an editable text field drawn in user mode." /></a><figcaption>Real libaes object-rendering demonstration from the <a href={`${sourceRoot}doc/screenshots/libaes-objects.png`}>pTOS source repository</a>. It illustrates userspace object painting, not complete application or extension compatibility.</figcaption></figure>}
+      {feature.image === 'aes' && <figure class="feature-screenshot"><a href="/images/features/libaes-objects.png"><img src="/images/features/libaes-objects.png" width="1280" height="800" loading="lazy" alt="pt/OS libaes object-rendering demonstration showing classic GEM buttons, object states and an editable text field drawn in user mode." /></a><figcaption>Real libaes object-rendering demonstration from the <a href={`${sourceRoot}doc/screenshots/libaes-objects.png`}>pt/OS source repository</a>. It illustrates userspace object painting, not complete application or extension compatibility.</figcaption></figure>}
       <section class="feature-evidence" aria-labelledby="evidence-title"><p class="eyebrow">Go deeper</p><h2 id="evidence-title">Documentation &amp; evidence</h2><ul>{feature.sources.map(source => <li><a href={source.url ?? `${sourceRoot}${source.path}`}>{source.label}</a></li>)}</ul><p>The linked sources describe implementation scope and known limits. Check their current status before choosing a configuration.</p></section>
       <nav class="feature-related" aria-label="Related topics">{feature.related.map(link => <a href={link.href}>{link.label} <span aria-hidden="true">→</span></a>)}<a href="/features/">All features &amp; ambitions <span aria-hidden="true">→</span></a></nav>
     </main>
-    <footer><p>pTOS is derived from <a href="https://github.com/emutos/emutos">EmuTOS</a>.</p><a href="https://github.com/kelihlodversson/pTOS/issues">Follow development</a></footer>
+    <footer><p>pt/OS is derived from <a href="https://github.com/emutos/emutos">EmuTOS</a>.</p><a href="https://github.com/kelihlodversson/pTOS/issues">Follow development</a></footer>
   </div>
 </Layout>

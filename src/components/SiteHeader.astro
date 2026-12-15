@@ -3,8 +3,7 @@ const isFeature = Astro.url.pathname.startsWith('/features/');
 ---
 <header class="site-menubar">
   <div class="site-shell site-header">
-    <a class="wordmark" href="/" aria-label="pTOS home">pTOS<span class="wordmark-dot" aria-hidden="true">.</span></a>
-    <span class="header-note">Portable by nature.</span>
+    <a class="wordmark" href="/" aria-label="pt/OS home"><img src="/pt-os-wordmark.webp" width="256" height="112" alt="" /></a>
     <nav class="site-nav" aria-label="Main navigation">
       <a href="/features/" aria-current={Astro.url.pathname === '/features/' ? 'page' : undefined} class:list={{ 'nav-active': isFeature }}>Features &amp; Ambitions</a>
       <a href="https://docs.ptos.dev/">Documentation</a>

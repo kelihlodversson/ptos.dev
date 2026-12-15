@@ -4,7 +4,7 @@ export const features = [
   {
     slug: 'portable-architecture', title: 'Portable architecture', shortTitle: 'Multiple architectures',
     tagline: 'One direction. More than one processor.', status: 'Available', scope: 'Capabilities vary by target', pillar: true, diagram: 'portability',
-    summary: 'pTOS carries the TOS/GEM environment beyond its Atari roots. Shared operating-system code serves m68k, ARM and x86-64, with CPU and board details kept behind architecture and hardware interfaces. The ambition is a new port that adds hardware support without becoming a separate operating-system fork.',
+    summary: 'pt/OS carries the TOS/GEM environment beyond its Atari roots. Shared operating-system code serves m68k, ARM and x86-64, with CPU and board details kept behind architecture and hardware interfaces. The ambition is a new port that adds hardware support without becoming a separate operating-system fork.',
     sections: [
       { title: 'What portability means here', text: 'The goal is to reuse the operating system, not only its appearance. GEMDOS, device interfaces and graphics infrastructure are being organized around common code, with architecture-specific startup, memory management and board discovery behind explicit boundaries. A driver describes its hardware so common components can use it.' },
       { title: 'What exists today', text: 'The source includes m68k Atari-compatible and other m68k targets, Raspberry Pi and QEMU ARM configurations, and an x86-64 PC port. Native application development spans all three processor families. On x86-64, applications use the x32 ABI: 64-bit CPU execution with 32-bit pointers and longs. This is not an i386 port.' },
@@ -12,12 +12,12 @@ export const features = [
       { title: 'The ambition', text: 'Make additional platforms extensions of a shared architecture. That includes extending common device and display interfaces, and bringing the newer protected application and GUI paths to more targets as they gain tested backends.' },
     ],
     sources: [{ label: 'Project introduction and architecture', path: 'readme.md' }, { label: 'Native targets and boot profiles', path: 'doc/native-targets.txt' }, { label: 'Boot-tested platforms and validation limits', path: 'doc/status.txt' }],
-    related: [{ label: 'pTOS toolchain', href: '/projects/toolchain/' }, { label: 'Platform status', href: '/features/platforms/' }],
+    related: [{ label: 'pt/OS toolchain', href: '/projects/toolchain/' }, { label: 'Platform status', href: '/features/platforms/' }],
   },
   {
     slug: 'address-spaces', title: 'Address spaces & process isolation', shortTitle: 'Separate address spaces',
     tagline: 'A familiar environment. Private process memory.', status: 'Available', scope: 'All native kernels require an MMU', pillar: true, diagram: 'memory',
-    summary: 'Every current pTOS kernel uses virtual address spaces and protects kernel memory from ordinary application access. Processes can share memory explicitly.',
+    summary: 'Every current pt/OS kernel uses virtual address spaces and protects kernel memory from ordinary application access. Processes can share memory explicitly.',
     sections: [
       { title: 'A boundary between applications', text: 'Each protected process has its own page tables. Its code, stack and private data are mapped with explicit permissions; the kernel remains supervisor-only. Two processes can use the same virtual address for different private memory. Kernel services validate user pointers against the calling process’s mappings before copying data.' },
       { title: 'Architecture coverage', text: 'The x86-64 port runs x32 applications in ring 3. ARM and m68k also use protected user mode, with native process tests under QEMU, Hatari and Amiberry.' },
@@ -33,7 +33,7 @@ export const features = [
       { label: 'GEMDOS process credentials and filesystem permissions', path: 'doc/mint-calls.txt' },
       { label: 'Mapping services and copy-on-write', path: 'doc/mmap.txt' },
       { label: 'Native process and scheduler defaults', path: 'doc/native-scheduler-plan.txt' },
-      { label: 'pTOS fork compatibility and configuration limits', path: 'doc/fork.txt' },
+      { label: 'pt/OS fork compatibility and configuration limits', path: 'doc/fork.txt' },
       { label: 'Native scheduler and process APIs merged to master (#903)', url: 'https://github.com/kelihlodversson/pTOS/pull/903' },
     ],
     related: [{ label: 'Userspace AES', href: '/features/userspace-aes/' }, { label: 'Platform status', href: '/features/platforms/' }, { label: 'Process function reference', href: 'https://docs.ptos.dev/subsystems/gemdos/process-functions/' }, { label: 'Process credentials', href: 'https://docs.ptos.dev/subsystems/gemdos/process-functions/process-credentials/' }],
@@ -64,7 +64,7 @@ export const features = [
   {
     slug: 'native-applications', title: 'Native applications & ELF', shortTitle: 'Native applications & ELF',
     tagline: 'Native tools for a portable operating system.', status: 'Available', scope: 'Native ELF32 on m68k, ARM and x32', pillar: false, diagram: '',
-    summary: 'pTOS runs native ELF32 applications on m68k, ARM and x32. The pTOS toolchain supplies GCC, GNU Binutils, pt/libc and startup objects. Shared ELF libraries use LD.SO on configurations that enable it.',
+    summary: 'pt/OS runs native ELF32 applications on m68k, ARM and x32. The pt/OS toolchain supplies GCC, GNU Binutils, pt/libc and startup objects. Shared ELF libraries use LD.SO on configurations that enable it.',
     sections: [
       { title: 'Native code for each processor', text: 'The native loader supports ELF32 applications on supported targets. The SDK supplies m68k, ARM and x32 compiler targets, library variants and program startup objects. A native ARM or x32 executable is built for that architecture; portability does not mean a classic m68k binary becomes native code on another CPU.' },
       { title: 'Starting and replacing programs', text: 'Pexecve passes explicit argument and environment vectors on all three architectures. Mode 0 waits for the child, mode 100 returns its PID, and mode 200 replaces the current executable while preserving the PID. The kernel can redirect classic PRGs to ParaTOS on m68k, ARM and x32 through a boot volume binfmt rule.' },
@@ -73,7 +73,7 @@ export const features = [
       { title: 'Loading libraries at runtime', text: 'LD.SO supports eager local loading through dlopen, symbol lookup through dlsym and retained handles through dlclose. Native VDI uses it for optional workstation drivers. The broader runtime loading API and library lifecycle are still in development.' },
     ],
     sources: [{ label: 'Hosted runtime ABI', path: 'doc/hosted-runtime.md' }, { label: 'Pexecve and native ELF startup', path: 'doc/pexecve-migration.txt' }, { label: 'Native ELF executable loader', path: 'doc/elfload.txt' }, { label: 'Shared libraries, LD.SO and supported backends', path: 'doc/elf-shared.txt' }, { label: 'Native process entry contracts', path: 'doc/process-entry.txt' }, { label: 'Boot configuration for executable interpreters', path: 'doc/binfmt.txt' }],
-    related: [{ label: 'pTOS toolchain', href: '/projects/toolchain/' }, { label: 'pt/libc', href: '/projects/pt-libc/' }, { label: 'ParaTOS', href: '/projects/paratos/' }],
+    related: [{ label: 'pt/OS toolchain', href: '/projects/toolchain/' }, { label: 'pt/libc', href: '/projects/pt-libc/' }, { label: 'ParaTOS', href: '/projects/paratos/' }],
   },
   {
     slug: 'graphics-fonts', title: 'Graphics & fonts', shortTitle: 'Graphics & fonts',
@@ -91,11 +91,11 @@ export const features = [
   {
     slug: 'tos-gem', title: 'TOS & GEM compatibility', shortTitle: 'TOS & GEM compatibility',
     tagline: 'Carry the familiar parts forward.', status: 'Available', scope: 'Compatibility depends on the target and API subset', pillar: false, diagram: '',
-    summary: 'Derived from EmuTOS, pTOS keeps the familiar GEMDOS, BIOS/XBIOS, VDI and AES vocabulary. Compatibility is a practical goal across interfaces and applications, while native ports and protected address spaces deliberately change some assumptions of classic TOS systems.',
+    summary: 'Derived from EmuTOS, pt/OS keeps the familiar GEMDOS, BIOS/XBIOS, VDI and AES vocabulary. Compatibility is a practical goal across interfaces and applications, while native ports and protected address spaces deliberately change some assumptions of classic TOS systems.',
     sections: [
-      { title: 'An inherited foundation', text: 'EmuTOS provides the starting point for the TOS-compatible environment, including the GEM desktop and operating-system interfaces. pTOS develops this foundation independently, extending it to additional platforms and memory models while retaining familiar application concepts.' },
+      { title: 'An inherited foundation', text: 'EmuTOS provides the starting point for the TOS-compatible environment, including the GEM desktop and operating-system interfaces. pt/OS develops this foundation independently, extending it to additional platforms and memory models while retaining familiar application concepts.' },
       { title: 'Source compatibility and binary compatibility', text: 'The distinction matters. On native ARM and x32, a GEM application normally needs to be compiled for the target and linked against its supported bindings. A matching function name does not guarantee every extension or behavior is implemented. The external libaes inventory documents that contract in detail.' },
-      { title: 'Classic programs on pTOS', text: 'ParaTOS runs classic PRG user code on the native m68k CPU and emulates supervisor intervals. On ARM and x32 it emulates the guest CPU throughout. Its native pTOS backends supply compatibility for GEMDOS and selected AES, VDI and Line-A calls. The Linux and macOS backend runs compatible command-line programs. Software that accesses Atari hardware directly has narrower compatibility.' },
+      { title: 'Classic programs on pt/OS', text: 'ParaTOS runs classic PRG user code on the native m68k CPU and emulates supervisor intervals. On ARM and x32 it emulates the guest CPU throughout. Its native pt/OS backends supply compatibility for GEMDOS and selected AES, VDI and Line-A calls. The Linux and macOS backend runs compatible command-line programs. Software that accesses Atari hardware directly has narrower compatibility.' },
       { title: 'Long names and classic directory searches', text: 'The FreeMiNT FAT driver supplies UTF-8 long names and usable 8.3 aliases through XFS. Native programs enumerate directories through Dreadents on ordinary file descriptors. ParaTOS and pt/libc preserve legacy search and directory entry points in userspace, including DTA searches for short aliases.' },
       { title: 'Colour icon resources', text: 'Libaes loads classic resources and version 4 packed colour icons, including the resource format used by GFA-Basic Editor. Extended resource headers and embedded palettes remain separate compatibility work.' },
     ],
@@ -105,7 +105,7 @@ export const features = [
   {
     slug: 'hardware-devices', title: 'Hardware & devices', shortTitle: 'Hardware & devices',
     tagline: 'Different machines. Common interfaces.', status: 'Experimental', scope: 'Driver and runtime coverage are platform-specific', pillar: false, diagram: '',
-    summary: 'Portable device interfaces, virtio drivers and hardware discovery help pTOS reach beyond fixed Atari hardware layouts. The work connects real boards and virtual machines to common operating-system services while keeping machine-specific details out of shared subsystems.',
+    summary: 'Portable device interfaces, virtio drivers and hardware discovery help pt/OS reach beyond fixed Atari hardware layouts. The work connects real boards and virtual machines to common operating-system services while keeping machine-specific details out of shared subsystems.',
     sections: [
       { title: 'A port supplies the hardware boundary', text: 'Board startup, interrupts, memory setup and device discovery identify the machine and expose its hardware. Common interfaces can then provide storage, input, filesystems and graphics without duplicating the operating system for each board.' },
       { title: 'Virtual and physical targets', text: 'The source includes modern virtio-mmio transport work, virtio block and input drivers, PCI infrastructure and Raspberry Pi framebuffer support. QEMU configurations provide repeatable development environments, while the status documentation separately records physical-board and emulator boot tests.' },
