@@ -36,7 +36,7 @@ export const features = [
       { label: 'pTOS fork compatibility and configuration limits', path: 'doc/fork.txt' },
       { label: 'Native scheduler and process APIs merged to master (#903)', url: 'https://github.com/kelihlodversson/pTOS/pull/903' },
     ],
-    related: [{ label: 'Userspace AES', href: '/features/userspace-aes/' }, { label: 'Platform status', href: '/features/platforms/' }, { label: 'Process function reference', href: 'https://docs.ptos.dev/subsystems/gemdos/process-functions/' }],
+    related: [{ label: 'Userspace AES', href: '/features/userspace-aes/' }, { label: 'Platform status', href: '/features/platforms/' }, { label: 'Process function reference', href: 'https://docs.ptos.dev/subsystems/gemdos/process-functions/' }, { label: 'Process credentials', href: 'https://docs.ptos.dev/subsystems/gemdos/process-functions/process-credentials/' }],
   },
   {
     slug: 'userspace-aes', title: 'Userspace AES', shortTitle: 'AES in userspace',
