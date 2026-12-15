@@ -1,11 +1,9 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import SiteHeader from '../../components/SiteHeader.astro';
 import { sourceRoot } from '../../data/features';
 ---
 <Layout title="Platform & configuration status | pTOS" description="How pTOS features differ between m68k, ARM and x86-64 configurations: boot evidence, private address spaces and the available AES paths.">
   <div class="site-shell">
-    <SiteHeader />
     <main id="main" class="project-page feature-detail">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/features/">Features &amp; Ambitions</a></nav>
       <div class="project-intro">
@@ -13,7 +11,7 @@ import { sourceRoot } from '../../data/features';
         <h1>Platform &amp; configuration status</h1>
         <p class="project-summary">The current pTOS development kernel targets machines with a supported memory management unit (MMU). The kernel uses it to give processes private address spaces. <a href="https://github.com/kelihlodversson/pTOS/pull/1107">Read the merged kernel change.</a></p>
       </div>
-      <section aria-labelledby="platform-table-title">
+      <section class="platform-comparison" aria-labelledby="platform-table-title">
         <h2 id="platform-table-title">Native development targets</h2>
         <div class="platform-table-wrap" role="region" aria-labelledby="platform-table-title" tabindex="0">
           <table class="platform-table">

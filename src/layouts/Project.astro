@@ -1,12 +1,10 @@
 ---
 import Layout from './Layout.astro';
-import SiteHeader from '../components/SiteHeader.astro';
 import ToolchainInstall from '../components/ToolchainInstall.astro';
 const { project } = Astro.props;
 ---
 <Layout title={`${project.name} | pTOS`} description={project.summary}>
   <div class="site-shell">
-    <SiteHeader />
     <main id="main" class="project-page">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href={`/#${project.group}`}>{project.group === 'apps' ? 'Related apps' : 'Subprojects'}</a></nav>
       <div class="project-intro">

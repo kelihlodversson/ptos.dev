@@ -1,6 +1,5 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import SiteHeader from '../../components/SiteHeader.astro';
 import FeatureDiagram from '../../components/FeatureDiagram.astro';
 import { features, sourceRoot } from '../../data/features';
 import { featureIssues, issuesReviewedAt } from '../../data/feature-issues';
@@ -13,7 +12,6 @@ const reviewDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZon
 ---
 <Layout title={`${feature.title} | Features & Ambitions | pTOS`} description={feature.summary}>
   <div class="site-shell">
-    <SiteHeader />
     <main id="main" class="project-page feature-detail">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/features/">Features &amp; Ambitions</a></nav>
       <div class="project-intro">

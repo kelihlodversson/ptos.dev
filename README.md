@@ -31,7 +31,7 @@ When updating authorized artwork, preserve the original and regenerate both WebP
 sizes, retaining proportions and any transparency. Update image dimensions,
 alt text and Open Graph metadata if needed. The current original is an opaque
 1254 × 1254 JPEG; WebP copies use quality 91. No mascot has been redrawn.
-The favicon is a typographic `p` using the site's rust accent.
+The favicon is a typographic `p` using the GEM desktop green.
 
 Keep future pages in `src/pages/` and reuse the layout. The Programmer’s Reference
 is maintained at https://docs.ptos.dev/ and linked from the shared navigation and
