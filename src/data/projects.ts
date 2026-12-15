@@ -21,9 +21,9 @@ export const projects = [
       { title: 'Three target families', text: 'The SDK covers m68k ELF32 and MiNT PRG+ELF, ARM hard-float ELF32, and x32 for applications on x86-64. The x86-64 toolchain also provides an LP64 mode for freestanding kernel work. Match the target calling convention to the libraries and startup objects used by the application.' },
       { title: 'Ready to install', text: 'The stable SDK is available through the signed pTOS APT repository on Ubuntu and a Homebrew tap on macOS. Install all three targets together or choose a single SDK below. Source builds remain available for custom compiler versions.' },
       {
-        title: 'Freestanding C++',
-        text: 'SDK v1.0.4 includes g++ for m68k, ARM and x32. It supports freestanding C++ code that can run without libstdc++ or a C++ runtime.',
-        source: { label: 'Freestanding C++ build instructions', url: 'https://github.com/kelihlodversson/pTOS-toolchain/blob/v1.0.4/README.md#compile-freestanding-c' },
+        title: 'C++20 on m68k, ARM and x32',
+        text: 'SDK v1.0.5 ships optional Debian packages for hosted C++20 with static libstdc++, exception handling and global initialization. The base SDK supports freestanding C++.',
+        source: { label: 'Hosted C++20 build instructions', url: 'https://github.com/kelihlodversson/pTOS-toolchain/blob/v1.0.5/README.md#compile-hosted-c20' },
       },
       {
         title: 'Native file descriptors',
@@ -38,11 +38,11 @@ export const projects = [
     summary: 'On m68k, ARM and x32, pt/libc supplies the C headers, library functions and startup code that takes a program from launch to main().',
     repository: 'https://github.com/kelihlodversson/pt-libc',
     sections: [
-      { title: 'What the SDK links', text: 'The pTOS SDK v1.0.4 compiler supplies the matching startup object and libc.a for regular C application links. For native shared ELF builds, pt/libc also provides libc.so and libcmpt.so, with separate fastcall variants on m68k.' },
-      { title: 'Current runtime development', text: 'The pt/libc development branch includes executable TLS, native time and thread support, 64-bit file metadata and Unix98 pseudoterminal wrappers. Check the version bundled with your kernel and SDK when using these interfaces.', source: { label: 'pt/libc Programmer’s Reference', url: 'https://docs.ptos.dev/os-variants/ptos/pt-libc/' } },
+      { title: 'What the SDK links', text: 'The pTOS SDK v1.0.5 compiler supplies the matching startup object and libc.a for regular C application links. For native shared ELF builds, pt/libc also provides libc.so and libcmpt.so, with separate fastcall variants on m68k.' },
       { title: 'Classic Atari applications', text: 'pt/libc grew out of FreeMiNT’s libcmini. The m68k archive supports classic PRGs and falls back to MiNT directory handles or GEMDOS searches when Dreadents is unavailable, and to Pexec when Pexecve is unavailable. The shared ELF library and ARM and x32 archives use the native directory and launch APIs directly.' },
       { title: 'Native directories and legacy bindings', text: 'The library reads batches of UTF-8 directory records through Dreadents. A forked child that inherits a directory receives an independent position starting at the same entry. The native m68k ParaTOS backend uses libcmpt.so to implement classic MiNT directory and GEMDOS DTA calls in userspace.', source: { label: 'pt/libc directory searches and runtime conventions', url: 'https://github.com/kelihlodversson/pt-libc/blob/1b75976bcb856ebed41a9f3a6da1d3065d0c345b/README.md#directory-searches' } },
       { title: 'Migrating from libcmini', text: 'Change explicit archive references from libcmini.a to libc.a and linker options from -lcmini to -lc. For shared builds, install the matching libraries next to LD.SO in the target’s GEMSYS library directory.' },
+      { title: 'Current runtime development', text: 'The pt/libc development branch includes executable TLS, native time and thread support, 64-bit file metadata and Unix98 pseudoterminal wrappers. Check the version bundled with your kernel and SDK when using these interfaces.', source: { label: 'pt/libc Programmer’s Reference', url: 'https://docs.ptos.dev/os-variants/ptos/pt-libc/' } },
     ],
   },
   {
