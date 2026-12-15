@@ -2,13 +2,13 @@ export const projects = [
   {
     slug: 'paratos', group: 'projects', name: 'ParaTOS', category: 'Subproject',
     tagline: 'A bridge for classic TOS programs.',
-    summary: 'Run compatible m68k TOS programs through ParaTOS emulation or OrthoTOS native execution.',
+    summary: 'Run compatible classic m68k TOS programs on pTOS, Linux and macOS.',
     repository: 'https://github.com/SapionAps/ParaTos',
     sections: [
-      { title: 'Classic programs, different hosts', text: 'ParaTOS emulates the m68000 CPU with Musashi and translates guest system calls into host calls. The Linux and macOS backend runs compatible command-line programs. A separate native pTOS backend runs on ARM and x32. Programs that depend on direct Atari hardware access may be incompatible.' },
-      { title: 'Launching PRGs on pTOS', text: 'Configure a binfmt rule to launch classic PRGs through para.tos on ARM and x32. ParaTOS handles staged Pexec, passes native launches to Pexecve and uses the host directory descriptor interface.' },
-      { title: 'OrthoTOS on m68k', text: 'The same repository builds ortho.tos, which runs classic PRG instructions on the native m68k CPU in a protected process. It dispatches legacy GEMDOS calls through libcmpt where applicable and routes classic AES, VDI and selected Line-A operations to the matching native libraries.', source: { label: 'PRG interpreter setup in the Programmer’s Reference', url: 'https://docs.ptos.dev/os-variants/ptos/prg-interpreters/' } },
-      { title: 'Guest GEM on ARM and x32', text: 'With PARATOS_GUEST_AES enabled, para.tos embeds libaes.img, a fixed-address m68000 AES build. AES objects and callbacks run in the emulator. ParaTOS translates guest VDI parameters and bitmaps for native libvdi.so and connects the guest windows and input to CUIS. This path ran the original m68k GFA-Basic Editor from x32 EmuDesk.', source: { label: 'ParaTOS native backend and guest AES setup', url: 'https://github.com/SapionAps/ParaTos/blob/5cee4142dcc07f66e2ec77b88e949139b1692a30/host/ptos/README.txt#classic-gem-applications' } },
+      { title: 'Classic programs, different hosts', text: 'ParaTOS emulates the m68000 CPU with Musashi and translates guest system calls into host calls. The Linux and macOS backend runs compatible command-line programs. Native pTOS backends cover m68k, ARM and x32. Programs that depend on direct Atari hardware access may be incompatible.' },
+      { title: 'Launching PRGs on pTOS', text: 'Configure a binfmt rule to launch classic PRGs through /BIN/para.tos on m68k, ARM and x32. ParaTOS handles staged Pexec, passes native launches to Pexecve and uses the host directory descriptor interface.' },
+      { title: 'Native m68k execution', text: 'ParaTOS runs ordinary PRG instructions on the native m68k CPU in a protected process. It uses Musashi for virtual supervisor intervals such as Supexec, and routes compatible GEMDOS, AES, VDI and Line-A calls to the host interfaces.', source: { label: 'PRG interpreter setup in the Programmer’s Reference', url: 'https://docs.ptos.dev/os-variants/ptos/prg-interpreters/' } },
+      { title: 'Guest GEM on ARM and x32', text: 'Build with PTOS_AES_LIBRARY and PTOS_VDI_LIBRARY to bridge classic GEM programs to the host libraries. AES resource trees keep their guest layout, user-defined drawing callbacks execute on the emulated CPU, and native libvdi supplies drawing through the host display stack.', source: { label: 'ParaTOS native backend and guest AES setup', url: 'https://github.com/SapionAps/ParaTos/blob/fc8e751c2ae0355f06efcdd267267f3a2fcad98a/host/ptos/README.txt#classic-gem-applications' } },
     ],
   },
   {
@@ -21,13 +21,13 @@ export const projects = [
       { title: 'Three target families', text: 'The SDK covers m68k ELF32 and MiNT PRG+ELF, ARM hard-float ELF32, and x32 for applications on x86-64. The x86-64 toolchain also provides an LP64 mode for freestanding kernel work. Match the target calling convention to the libraries and startup objects used by the application.' },
       { title: 'Ready to install', text: 'The stable SDK is available through the signed pTOS APT repository on Ubuntu and a Homebrew tap on macOS. Install all three targets together or choose a single SDK below. Source builds remain available for custom compiler versions.' },
       {
-        title: 'Freestanding C++',
-        text: 'SDK v1.0.4 includes g++ for m68k, ARM and x32. It supports freestanding C++ code that can run without libstdc++ or a C++ runtime.',
-        source: { label: 'Freestanding C++ build instructions', url: 'https://github.com/kelihlodversson/pTOS-toolchain/blob/v1.0.4/README.md#compile-freestanding-c' },
+        title: 'C++20 on m68k, ARM and x32',
+        text: 'SDK v1.0.5 ships optional Debian packages for hosted C++20 with static libstdc++, exception handling and global initialization. The base SDK supports freestanding C++.',
+        source: { label: 'Hosted C++20 build instructions', url: 'https://github.com/kelihlodversson/pTOS-toolchain/blob/v1.0.5/README.md#compile-hosted-c20' },
       },
       {
         title: 'Native file descriptors',
-        text: 'The pTOS 1.0 descriptor ABI uses signed 32-bit file descriptors on m68k, ARM and x32. Native applications keep the usual GEMDOS function names and must be rebuilt with a matching pt/libc SDK. Classic TOS and MiNT binaries running through OrthoTOS or ParaTOS retain the legacy GEMDOS calling convention and can use file descriptors up to 32767.',
+        text: 'The pTOS descriptor ABI uses signed 32-bit file descriptors on m68k, ARM and x32. Native applications keep the usual GEMDOS function names and must be rebuilt with a matching pt/libc SDK. Classic TOS and MiNT binaries running through ParaTOS retain the legacy GEMDOS calling convention and can use file descriptors up to 32767.',
         source: { label: 'Native GEMDOS descriptor ABI and migration details', url: 'https://github.com/kelihlodversson/pTOS/pull/1155' },
       },
     ],
@@ -38,10 +38,11 @@ export const projects = [
     summary: 'On m68k, ARM and x32, pt/libc supplies the C headers, library functions and startup code that takes a program from launch to main().',
     repository: 'https://github.com/kelihlodversson/pt-libc',
     sections: [
-      { title: 'What the SDK links', text: 'The pTOS SDK v1.0.4 compiler supplies the matching startup object and libc.a for regular C application links. For native shared ELF builds, pt/libc also provides libc.so and libcmpt.so, with separate fastcall variants on m68k.' },
+      { title: 'What the SDK links', text: 'The pTOS SDK v1.0.5 compiler supplies the matching startup object and libc.a for regular C application links. For native shared ELF builds, pt/libc also provides libc.so and libcmpt.so, with separate fastcall variants on m68k.' },
       { title: 'Classic Atari applications', text: 'pt/libc grew out of FreeMiNT’s libcmini. The m68k archive supports classic PRGs and falls back to MiNT directory handles or GEMDOS searches when Dreadents is unavailable, and to Pexec when Pexecve is unavailable. The shared ELF library and ARM and x32 archives use the native directory and launch APIs directly.' },
-      { title: 'Native directories and legacy bindings', text: 'The library reads batches of UTF-8 directory records through Dreadents. A forked child that inherits a directory receives an independent position starting at the same entry. OrthoTOS uses libcmpt.so to implement classic MiNT directory and GEMDOS DTA calls in userspace.', source: { label: 'pt/libc directory searches and runtime conventions', url: 'https://github.com/kelihlodversson/pt-libc/blob/2ea52d21c251d142b964612d72c60cca3f94010b/README.md#directory-searches' } },
+      { title: 'Native directories and legacy bindings', text: 'The library reads batches of UTF-8 directory records through Dreadents. A forked child that inherits a directory receives an independent position starting at the same entry. The native m68k ParaTOS backend uses libcmpt.so to implement classic MiNT directory and GEMDOS DTA calls in userspace.', source: { label: 'pt/libc directory searches and runtime conventions', url: 'https://github.com/kelihlodversson/pt-libc/blob/3a0c19ad6ddd1527986e96f72f2236c65993949d/README.md#directory-searches' } },
       { title: 'Migrating from libcmini', text: 'Change explicit archive references from libcmini.a to libc.a and linker options from -lcmini to -lc. For shared builds, install the matching libraries next to LD.SO in the target’s GEMSYS library directory.' },
+      { title: 'Current runtime development', text: 'The pt/libc development branch includes executable TLS, native time and thread support, 64-bit file metadata and Unix98 pseudoterminal wrappers. Check the version bundled with your kernel and SDK when using these interfaces.', source: { label: 'pt/libc Programmer’s Reference', url: 'https://docs.ptos.dev/os-variants/ptos/pt-libc/' } },
     ],
   },
   {
