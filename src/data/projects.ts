@@ -46,6 +46,29 @@ export const projects = [
     ],
   },
   {
+    slug: 'pt-term', group: 'projects', name: 'pt/Term', category: 'Subproject',
+    tagline: 'A terminal emulator for the pTOS desktop.',
+    summary: 'A native GEM terminal in development, built on libvterm and pTOS pseudoterminals.',
+    repository: 'https://github.com/kelihlodversson/pt-term',
+    sections: [
+      {
+        title: 'Terminal engine',
+        text: 'pt/Term uses libvterm to parse UTF-8 text and terminal control sequences. Native AES delivers keyboard input, window events and pseudoterminal readiness through one event loop.',
+        source: { label: 'Terminal engine and AES event loop', url: 'https://github.com/kelihlodversson/pt-term#terminal-engine' },
+      },
+      {
+        title: 'Current PTY support',
+        text: 'The application opens a pseudoterminal and shows its slave path in the window title. Another program can open that path for terminal I/O. Starting shells with a controlling terminal and job control is still in development.',
+        source: { label: 'PTY sessions and current limitations', url: 'https://github.com/kelihlodversson/pt-term#pty-sessions' },
+      },
+      {
+        title: 'Builds and testing',
+        text: 'The project builds native m68k, ARM and x32 binaries. The ARM QEMU smoke test launches PTTERM.PRG with its GEM resource and checks PTY input, terminal replies and clean exit.',
+        source: { label: 'Build and staging instructions', url: 'https://github.com/kelihlodversson/pt-term#build-and-stage' },
+      },
+    ],
+  },
+  {
     slug: 'rcs', group: 'apps', name: 'RCS', category: 'Related app',
     tagline: 'Building the pieces of a GEM interface.',
     summary: 'Porting and developing the Resource Construction Set: a native editor for GEM dialogs, menus, alerts and icons.',
