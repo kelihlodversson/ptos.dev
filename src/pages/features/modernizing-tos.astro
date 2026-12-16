@@ -1,0 +1,120 @@
+---
+import FeatureDiagram from '../../components/FeatureDiagram.astro';
+import Layout from '../../layouts/Layout.astro';
+import { sourceRoot } from '../../data/features';
+---
+<Layout title="Modernizing TOS | pt/OS" description="How pt/OS adds protected processes, native ELF and userspace GEM while keeping familiar TOS and GEM source interfaces available.">
+  <div class="site-shell">
+    <main id="main" class="project-page feature-detail">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/features/">Features &amp; Ambitions</a></nav>
+      <div class="project-intro">
+        <h1>Modernizing TOS</h1>
+        <p class="feature-lead">pt/OS brings the TOS and GEM programming model to protected, portable systems. Existing source can keep familiar calls wherever the SDK implements them.</p>
+        <nav class="section-links" aria-label="On this page">
+          <a href="#modernization">Modernization</a>
+          <a href="#source-compatibility">Source compatibility</a>
+        </nav>
+      </div>
+
+      <section id="modernization" class="architecture-section" aria-labelledby="modernization-title">
+        <h2 id="modernization-title">Modernization</h2>
+        <dl class="architecture-topics">
+          <div>
+            <dt>Protected processes</dt>
+            <dd>Every current kernel requires an MMU and gives each process private user page tables. The kernel checks access to user memory at system-call boundaries. Native processes and threads share resources explicitly through mechanisms such as file descriptors and mapped objects.</dd>
+          </div>
+          <div>
+            <dt>Native ELF across three processor families</dt>
+            <dd>The SDK builds native ELF32 applications for m68k, ARM and x86-64. The x86-64 port uses x32, with 64-bit instruction execution and 32-bit pointers. Configurations with shared ELF support use <code>LD.SO</code> to load libraries in userspace.</dd>
+          </div>
+          <div>
+            <dt>Userspace GEM</dt>
+            <dd>In the desktop profiles, <code>libaes.so</code> implements GEM application services and <code>libvdi.so</code> renders into authorized surfaces. The kernel’s CUIS service coordinates windows, focus and input. CDIS manages surfaces and composes the display.</dd>
+          </div>
+          <div>
+            <dt>Filesystem and terminal services</dt>
+            <dd>GEMDOS uses XFS and per-process file tables. XFS enforces Unix-style ownership and permissions where supported. Configurations with the volume directory enabled expose process information in <code>V:/proc</code> and devices, including pseudoterminals, in <code>V:/dev</code>.</dd>
+          </div>
+        </dl>
+        <FeatureDiagram kind="aes" />
+        <p class="architecture-links"><a href={`${sourceRoot}doc/native-targets.txt`}>Kernel targets and boot profiles</a> · <a href={`${sourceRoot}doc/vdi-cutover.md`}>Userspace VDI design</a></p>
+      </section>
+
+      <section id="source-compatibility" class="architecture-section" aria-labelledby="compatibility-title">
+        <h2 id="compatibility-title">Source compatibility</h2>
+        <p>Rebuild for the target with the pt/OS SDK. The call names and resource conventions below let applications reuse source across TOS and pt/OS, within the supported API and format coverage.</p>
+        <dl class="architecture-topics">
+          <div>
+            <dt>Keep familiar GEMDOS calls</dt>
+            <dd>pt/libc exposes names such as <code>Fopen</code>, <code>Fread</code> and <code>Fclose</code>. The SDK binds them to the native entry points. Native file descriptors are signed 32-bit values, so code that stores handles in 16-bit <code>WORD</code> variables or arrays needs to use <code>gemdos_fd_t</code> where the native binding requires it.</dd>
+          </div>
+          <div>
+            <dt>Reuse GEM bindings and resources</dt>
+            <dd>GEMlib maps familiar AES and VDI calls, such as <code>appl_init</code>, <code>wind_open</code> and <code>v_pline</code>, to the native libraries. Applications can reuse supported classic <code>.RSC</code> resources and object trees. Coverage varies by operation and extension, including NVDI, EdDI and extended AES.</dd>
+          </div>
+          <div>
+            <dt>Port hardware-dependent code</dt>
+            <dd>Code that writes directly to the framebuffer, uses Atari hardware registers or assumes the legacy trap ABI needs target-specific work. For a prebuilt classic PRG, the configured ParaTOS interpreter provides a separate compatibility path for supported programs.</dd>
+          </div>
+        </dl>
+        <FeatureDiagram kind="application-paths" />
+        <p class="architecture-links"><a href={`${sourceRoot}doc/native-fd-abi.txt`}>Native GEMDOS bindings</a> · <a href={`${sourceRoot}doc/libaes-compatibility.md`}>AES compatibility matrix</a> · <a href={`${sourceRoot}doc/binfmt.txt`}>Classic PRG launch</a></p>
+      </section>
+    </main>
+    <footer><p>pt/OS is derived from <a href="https://github.com/emutos/emutos">EmuTOS</a>.</p><a href="/features/">All features &amp; ambitions</a></footer>
+  </div>
+</Layout>
+
+<style>
+  .section-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .architecture-section {
+    margin-top: 24px;
+    padding: var(--panel-padding);
+    background: var(--panel);
+    scroll-margin-top: 16px;
+  }
+
+  .architecture-section h2 {
+    font-size: clamp(26px, 4vw, 36px);
+    margin-bottom: 16px;
+  }
+
+  .architecture-section > p,
+  .architecture-topics dd {
+    max-width: 72ch;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .architecture-topics {
+    display: grid;
+    gap: 16px 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 20px 0 28px;
+  }
+
+  .architecture-topics > div {
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  .architecture-topics dt {
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .architecture-topics dd { margin: 0; }
+  .architecture-section :global(.feature-diagram) { padding: 0; background: transparent; }
+  .architecture-section .architecture-links { font-size: 13px; margin-bottom: 0; }
+
+  @media (max-width: 640px) {
+    .architecture-topics { grid-template-columns: 1fr; }
+  }
+</style>
