@@ -1,5 +1,23 @@
 ---
 const { kind } = Astro.props;
+const applicationPaths = [
+  {
+    title: 'Rebuild from source',
+    stages: [
+      { name: 'TOS or GEM application source', detail: 'Keep supported GEMDOS, AES and VDI calls' },
+      { name: 'pt/OS SDK and GEMlib', detail: 'Compile for m68k, ARM or x32' },
+      { name: 'Native ELF program', detail: 'Calls native GEMDOS and uses the GEM libraries where needed' },
+    ],
+  },
+  {
+    title: 'Run a classic binary',
+    stages: [
+      { name: 'Existing classic PRG', detail: 'Keep the original m68k binary' },
+      { name: 'ParaTOS interpreter', detail: 'Runs guest user code on m68k, emulates it on ARM and x32' },
+      { name: 'Guest TOS calls', detail: 'Adapt supported calls and layouts to the host interfaces' },
+    ],
+  },
+];
 ---
 {kind === 'portability' && <figure class="feature-diagram">
   <p class="diagram-label">A shared direction</p>
@@ -20,5 +38,27 @@ const { kind } = Astro.props;
   <div class="diagram-columns two"><div class="diagram-box"><strong>Application A</strong><span>libaes.so · libvdi.so</span><span class="diagram-memory">Objects · redraws · rasterization</span></div><div class="diagram-box"><strong>Application B</strong><span>libaes.so · libvdi.so</span><span class="diagram-memory">Objects · redraws · rasterization</span></div></div>
   <p class="diagram-boundary">System calls — validated buffers, explicit ownership</p>
   <div class="diagram-columns two"><div class="diagram-box diagram-emphasis"><strong>Kernel CUIS</strong><span>Windows · focus · input · ownership</span></div><div class="diagram-box diagram-emphasis"><strong>Kernel CDIS</strong><span>Surface mappings · composition · presentation</span></div></div>
-  <figcaption>Each application draws into its authorized surfaces. The kernel coordinates window visibility and composes the display.</figcaption>
+  <figcaption>Each application draws into its authorized surfaces. With per-window backing, CDIS composes the display from retained window buffers, and CUIS coordinates window visibility.</figcaption>
 </figure>}
+{kind === 'application-paths' && <figure class="feature-diagram">
+  <div class="diagram-columns two">
+    {applicationPaths.map(path => <div class="application-path">
+      <h3>{path.title}</h3>
+      {path.stages.map((stage, index) => <>
+        {index > 0 && <div class="diagram-connector" aria-hidden="true">↓</div>}
+        <div class:list={['diagram-box', { 'diagram-emphasis': index === path.stages.length - 1 }]}>
+          <strong>{stage.name}</strong><span>{stage.detail}</span>
+        </div>
+      </>)}
+    </div>)}
+  </div>
+  <figcaption>Choose a native rebuild when source is available, or use ParaTOS for a supported classic executable.</figcaption>
+</figure>}
+
+<style>
+  .application-path h3 {
+    font-size: 15px;
+    margin: 0 0 12px;
+  }
+  .application-path .diagram-box { min-height: 88px; justify-content: center; }
+</style>

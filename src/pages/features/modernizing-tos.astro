@@ -1,0 +1,128 @@
+---
+import FeatureDiagram from '../../components/FeatureDiagram.astro';
+import Layout from '../../layouts/Layout.astro';
+import { sourceRoot } from '../../data/features';
+---
+<Layout title="Modernizing TOS | pt/OS" description="How pt/OS adds protected processes, native ELF and userspace GEM while keeping familiar TOS and GEM source interfaces available.">
+  <div class="site-shell">
+    <main id="main" class="project-page feature-detail">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/features/">Features &amp; Ambitions</a></nav>
+      <div class="project-intro">
+        <h1>Modernizing TOS</h1>
+        <p class="feature-lead">pt/OS brings the TOS and GEM programming model to protected, portable systems. Existing source can keep familiar calls wherever the SDK implements them.</p>
+        <nav class="section-links" aria-label="On this page">
+          <a href="#modernization">Modernization</a>
+          <a href="#source-compatibility">Source compatibility</a>
+        </nav>
+      </div>
+
+      <section id="modernization" class="architecture-section" aria-labelledby="modernization-title">
+        <h2 id="modernization-title">Modernization</h2>
+        <dl class="architecture-topics">
+          <div>
+            <dt>Protected processes</dt>
+            <dd>Every current kernel requires an MMU and gives each process private user page tables. The kernel checks access to user memory at system-call boundaries. Native processes and threads share resources explicitly through mechanisms such as file descriptors and mapped objects.</dd>
+          </div>
+          <div>
+            <dt>Native ELF and vector-based launch</dt>
+            <dd>The SDK builds native ELF32 applications for m68k, ARM and x86-64. The x86-64 port uses x32, with 64-bit instruction execution and 32-bit pointers. <code>Pexecve</code> takes explicit argument and environment vectors and can wait for a child, return its PID or replace the current process image. Configurations with shared ELF support load libraries through <code>LD.SO</code>.</dd>
+          </div>
+          <div>
+            <dt>Userspace GEM and per-window backing buffers</dt>
+            <dd>In the desktop profiles, <code>libaes.so</code> implements GEM application services and the kernel’s CUIS service coordinates windows, focus and input. With per-window backing enabled, <code>libvdi.so</code> renders into an authorized mapped buffer for each window. CDIS composes the retained pixels, so moving a window can reuse its existing contents.</dd>
+          </div>
+          <div>
+            <dt>Descriptor polling and extended GEM events</dt>
+            <dd><code>Fpoll</code> waits for file descriptors to become ready. The native <code>Fpoll_time64</code> interface adds signed 64-bit timeouts in milliseconds. Native GEM applications can use the extended <code>evnt_multi</code> to wait for descriptor readiness (<code>MU_IO</code>) alongside input, timers and AES messages in the same event loop.</dd>
+          </div>
+          <div>
+            <dt>Directory entries on ordinary descriptors</dt>
+            <dd>GEMDOS uses XFS and per-process file tables. XFS enforces Unix-style ownership and permissions where supported. Applications can use <code>Dreadents</code> to read batches of directory entries from a directory descriptor. pt/libc uses this interface for <code>readdir</code> on native pt/OS.</dd>
+          </div>
+          <div>
+            <dt>Unix98 pseudoterminals</dt>
+            <dd>Configurations with the volume directory enabled expose process information in <code>V:/proc</code> and devices in <code>V:/dev</code>. Opening <code>V:/dev/ptmx</code> creates a Unix98 PTY pair with a slave under <code>V:/dev/pts/</code>. A terminal emulator drives the master while a shell or other program uses the slave as its terminal.</dd>
+          </div>
+        </dl>
+        <FeatureDiagram kind="aes" />
+        <p class="architecture-links"><a href={`${sourceRoot}doc/native-targets.txt`}>Kernel targets and boot profiles</a> · <a href={`${sourceRoot}doc/pexecve-migration.txt`}>Pexecve</a> · <a href={`${sourceRoot}doc/vdi-cutover.md`}>Window backing and VDI</a> · <a href={`${sourceRoot}doc/fpoll-time64.txt`}>Descriptor polling</a> · <a href={`${sourceRoot}doc/libaes-messaging.md#combined-waits`}>Combined AES waits</a> · <a href={`${sourceRoot}doc/dreadents.md`}>Directory entries</a> · <a href={`${sourceRoot}doc/devfs.md#pseudoterminals`}>Pseudoterminals</a></p>
+      </section>
+
+      <section id="source-compatibility" class="architecture-section" aria-labelledby="compatibility-title">
+        <h2 id="compatibility-title">Source compatibility</h2>
+        <p>Rebuild for the target with the pt/OS SDK. The call names and resource conventions below let applications reuse source across TOS and pt/OS, within the supported API and format coverage.</p>
+        <dl class="architecture-topics">
+          <div>
+            <dt>Keep familiar GEMDOS calls</dt>
+            <dd>pt/libc exposes names such as <code>Fopen</code>, <code>Fread</code> and <code>Fclose</code>. It also translates supported pathname-based <code>Pexec</code> calls to <code>Pexecve</code> on ARM and x32 and retains classic <code>Fsfirst</code> and <code>Fsnext</code> searches. Native file descriptors are signed 32-bit values, so code that stores handles in 16-bit <code>WORD</code> variables or arrays needs to use <code>gemdos_fd_t</code> where the native binding requires it.</dd>
+          </div>
+          <div>
+            <dt>Reuse GEM bindings and resources</dt>
+            <dd>GEMlib maps familiar AES and VDI calls, such as <code>appl_init</code>, <code>wind_open</code> and <code>v_pline</code>, to the native libraries. Existing event loops can select the traditional <code>evnt_multi</code> signature with <code>AES_LEGACY_API</code>. Applications can reuse supported classic <code>.RSC</code> resources and object trees. Coverage varies by operation and extension, including NVDI, EdDI and extended AES.</dd>
+          </div>
+          <div>
+            <dt>Port hardware-dependent code</dt>
+            <dd>Code that writes directly to the framebuffer, uses Atari hardware registers or assumes the legacy trap ABI needs target-specific work. For a prebuilt classic PRG, the configured ParaTOS interpreter provides a separate compatibility path for supported programs.</dd>
+          </div>
+        </dl>
+        <FeatureDiagram kind="application-paths" />
+        <p class="architecture-links"><a href={`${sourceRoot}doc/native-fd-abi.txt`}>Native GEMDOS bindings</a> · <a href={`${sourceRoot}doc/libaes-compatibility.md`}>AES compatibility matrix</a> · <a href={`${sourceRoot}doc/binfmt.txt`}>Classic PRG launch</a></p>
+      </section>
+    </main>
+    <footer><p>pt/OS is derived from <a href="https://github.com/emutos/emutos">EmuTOS</a>.</p><a href="/features/">All features &amp; ambitions</a></footer>
+  </div>
+</Layout>
+
+<style>
+  .section-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .architecture-section {
+    margin-top: 24px;
+    padding: var(--panel-padding);
+    background: var(--panel);
+    scroll-margin-top: 16px;
+  }
+
+  .architecture-section h2 {
+    font-size: clamp(26px, 4vw, 36px);
+    margin-bottom: 16px;
+  }
+
+  .architecture-section > p,
+  .architecture-topics dd {
+    max-width: 72ch;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .architecture-topics {
+    display: grid;
+    gap: 16px 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 20px 0 28px;
+  }
+
+  .architecture-topics > div {
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  .architecture-topics dt {
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .architecture-topics dd { margin: 0; }
+  .architecture-section :global(.feature-diagram) { padding: 0; background: transparent; }
+  .architecture-section .architecture-links { font-size: 13px; margin-bottom: 0; }
+
+  @media (max-width: 640px) {
+    .architecture-topics { grid-template-columns: 1fr; }
+  }
+</style>
