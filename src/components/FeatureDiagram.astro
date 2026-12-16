@@ -38,7 +38,7 @@ const applicationPaths = [
   <div class="diagram-columns two"><div class="diagram-box"><strong>Application A</strong><span>libaes.so · libvdi.so</span><span class="diagram-memory">Objects · redraws · rasterization</span></div><div class="diagram-box"><strong>Application B</strong><span>libaes.so · libvdi.so</span><span class="diagram-memory">Objects · redraws · rasterization</span></div></div>
   <p class="diagram-boundary">System calls — validated buffers, explicit ownership</p>
   <div class="diagram-columns two"><div class="diagram-box diagram-emphasis"><strong>Kernel CUIS</strong><span>Windows · focus · input · ownership</span></div><div class="diagram-box diagram-emphasis"><strong>Kernel CDIS</strong><span>Surface mappings · composition · presentation</span></div></div>
-  <figcaption>Each application draws into its authorized surfaces. The kernel coordinates window visibility and composes the display.</figcaption>
+  <figcaption>Each application draws into its authorized surfaces. With per-window backing, CDIS composes the display from retained window buffers, and CUIS coordinates window visibility.</figcaption>
 </figure>}
 {kind === 'application-paths' && <figure class="feature-diagram">
   <div class="diagram-columns two">

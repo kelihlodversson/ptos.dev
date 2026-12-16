@@ -24,20 +24,28 @@ import { sourceRoot } from '../../data/features';
             <dd>Every current kernel requires an MMU and gives each process private user page tables. The kernel checks access to user memory at system-call boundaries. Native processes and threads share resources explicitly through mechanisms such as file descriptors and mapped objects.</dd>
           </div>
           <div>
-            <dt>Native ELF across three processor families</dt>
-            <dd>The SDK builds native ELF32 applications for m68k, ARM and x86-64. The x86-64 port uses x32, with 64-bit instruction execution and 32-bit pointers. Configurations with shared ELF support use <code>LD.SO</code> to load libraries in userspace.</dd>
+            <dt>Native ELF and vector-based launch</dt>
+            <dd>The SDK builds native ELF32 applications for m68k, ARM and x86-64. The x86-64 port uses x32, with 64-bit instruction execution and 32-bit pointers. <code>Pexecve</code> takes explicit argument and environment vectors and can wait for a child, return its PID or replace the current process image. Configurations with shared ELF support load libraries through <code>LD.SO</code>.</dd>
           </div>
           <div>
-            <dt>Userspace GEM</dt>
-            <dd>In the desktop profiles, <code>libaes.so</code> implements GEM application services and <code>libvdi.so</code> renders into authorized surfaces. The kernel’s CUIS service coordinates windows, focus and input. CDIS manages surfaces and composes the display.</dd>
+            <dt>Userspace GEM and per-window backing buffers</dt>
+            <dd>In the desktop profiles, <code>libaes.so</code> implements GEM application services and the kernel’s CUIS service coordinates windows, focus and input. With per-window backing enabled, <code>libvdi.so</code> renders into an authorized mapped buffer for each window. CDIS composes the retained pixels, so moving a window can reuse its existing contents.</dd>
           </div>
           <div>
-            <dt>Filesystem and terminal services</dt>
-            <dd>GEMDOS uses XFS and per-process file tables. XFS enforces Unix-style ownership and permissions where supported. Configurations with the volume directory enabled expose process information in <code>V:/proc</code> and devices, including pseudoterminals, in <code>V:/dev</code>.</dd>
+            <dt>Descriptor polling and extended GEM events</dt>
+            <dd><code>Fpoll</code> waits for file descriptors to become ready. The native <code>Fpoll_time64</code> interface adds signed 64-bit timeouts in milliseconds. Native GEM applications can use the extended <code>evnt_multi</code> to wait for descriptor readiness (<code>MU_IO</code>) alongside input, timers and AES messages in the same event loop.</dd>
+          </div>
+          <div>
+            <dt>Directory entries on ordinary descriptors</dt>
+            <dd>GEMDOS uses XFS and per-process file tables. XFS enforces Unix-style ownership and permissions where supported. Applications can use <code>Dreadents</code> to read batches of directory entries from a directory descriptor. pt/libc uses this interface for <code>readdir</code> on native pt/OS.</dd>
+          </div>
+          <div>
+            <dt>Unix98 pseudoterminals</dt>
+            <dd>Configurations with the volume directory enabled expose process information in <code>V:/proc</code> and devices in <code>V:/dev</code>. Opening <code>V:/dev/ptmx</code> creates a Unix98 PTY pair with a slave under <code>V:/dev/pts/</code>. A terminal emulator drives the master while a shell or other program uses the slave as its terminal.</dd>
           </div>
         </dl>
         <FeatureDiagram kind="aes" />
-        <p class="architecture-links"><a href={`${sourceRoot}doc/native-targets.txt`}>Kernel targets and boot profiles</a> · <a href={`${sourceRoot}doc/vdi-cutover.md`}>Userspace VDI design</a></p>
+        <p class="architecture-links"><a href={`${sourceRoot}doc/native-targets.txt`}>Kernel targets and boot profiles</a> · <a href={`${sourceRoot}doc/pexecve-migration.txt`}>Pexecve</a> · <a href={`${sourceRoot}doc/vdi-cutover.md`}>Window backing and VDI</a> · <a href={`${sourceRoot}doc/fpoll-time64.txt`}>Descriptor polling</a> · <a href={`${sourceRoot}doc/libaes-messaging.md#combined-waits`}>Combined AES waits</a> · <a href={`${sourceRoot}doc/dreadents.md`}>Directory entries</a> · <a href={`${sourceRoot}doc/devfs.md#pseudoterminals`}>Pseudoterminals</a></p>
       </section>
 
       <section id="source-compatibility" class="architecture-section" aria-labelledby="compatibility-title">
@@ -46,11 +54,11 @@ import { sourceRoot } from '../../data/features';
         <dl class="architecture-topics">
           <div>
             <dt>Keep familiar GEMDOS calls</dt>
-            <dd>pt/libc exposes names such as <code>Fopen</code>, <code>Fread</code> and <code>Fclose</code>. The SDK binds them to the native entry points. Native file descriptors are signed 32-bit values, so code that stores handles in 16-bit <code>WORD</code> variables or arrays needs to use <code>gemdos_fd_t</code> where the native binding requires it.</dd>
+            <dd>pt/libc exposes names such as <code>Fopen</code>, <code>Fread</code> and <code>Fclose</code>. It also translates supported pathname-based <code>Pexec</code> calls to <code>Pexecve</code> on ARM and x32 and retains classic <code>Fsfirst</code> and <code>Fsnext</code> searches. Native file descriptors are signed 32-bit values, so code that stores handles in 16-bit <code>WORD</code> variables or arrays needs to use <code>gemdos_fd_t</code> where the native binding requires it.</dd>
           </div>
           <div>
             <dt>Reuse GEM bindings and resources</dt>
-            <dd>GEMlib maps familiar AES and VDI calls, such as <code>appl_init</code>, <code>wind_open</code> and <code>v_pline</code>, to the native libraries. Applications can reuse supported classic <code>.RSC</code> resources and object trees. Coverage varies by operation and extension, including NVDI, EdDI and extended AES.</dd>
+            <dd>GEMlib maps familiar AES and VDI calls, such as <code>appl_init</code>, <code>wind_open</code> and <code>v_pline</code>, to the native libraries. Existing event loops can select the traditional <code>evnt_multi</code> signature with <code>AES_LEGACY_API</code>. Applications can reuse supported classic <code>.RSC</code> resources and object trees. Coverage varies by operation and extension, including NVDI, EdDI and extended AES.</dd>
           </div>
           <div>
             <dt>Port hardware-dependent code</dt>
