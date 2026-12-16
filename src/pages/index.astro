@@ -29,8 +29,12 @@ import { projects } from '../data/projects';
         <p class="architecture-label" aria-label="Target processor families">m68k <span aria-hidden="true">/</span> ARM <span aria-hidden="true">/</span> x86-64</p>
       </section>
       <section class="feature-home" aria-labelledby="feature-home-title">
-        <div><p class="eyebrow">Development status</p><h2 id="feature-home-title">Native graphics and compatibility</h2></div>
-        <div><p>Native ELF programs draw through libvdi.so into surfaces composed by the kernel. ParaTOS runs compatible classic PRGs on the native m68k CPU and emulates them on ARM and x32. Its GEM bridges use the host libraries. The Programmer’s Reference covers application startup, shared libraries and GEMDOS calls. <a href="https://docs.ptos.dev/">Programmer’s Reference</a></p><a class="read-more" href="/features/">Explore features &amp; ambitions <span aria-hidden="true">→</span></a></div>
+        <div><p class="eyebrow">Development status</p><h2 id="feature-home-title">Native runtime and classic compatibility</h2></div>
+        <div>
+          <p>Recent kernel work adds per-process credentials and Unix-style ownership and permission checks in XFS. With the volume directory enabled, <code>V:/proc</code> exposes process and thread information, and <code>V:/dev</code> provides pseudoterminals for applications such as <a href="/projects/pt-term/">pt/Term</a>.</p>
+          <p>Native ELF programs draw through <code>libvdi.so</code> into surfaces composed by the kernel. ParaTOS runs compatible classic PRGs on the native m68k CPU and emulates them on ARM and x32. The <a href="https://docs.ptos.dev/">Programmer’s Reference</a> documents native application interfaces.</p>
+          <a class="read-more" href="/features/">Explore features &amp; ambitions <span aria-hidden="true">→</span></a>
+        </div>
       </section>
       {['projects', 'apps'].map(group => <section class="project-directory" id={group} aria-labelledby={`${group}-title`}>
         <div class="directory-heading"><p class="eyebrow">{group === 'projects' ? 'Building the foundations' : 'Made for GEM'}</p><h2 id={`${group}-title`}>{group === 'projects' ? 'Subprojects' : 'Related apps'}</h2><p>{group === 'projects' ? 'Tools, libraries and compatibility work that help the pt/OS ecosystem grow.' : 'Classic ideas and new tools, taking shape alongside pt/OS.'}</p></div>
