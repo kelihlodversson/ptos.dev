@@ -24,6 +24,18 @@ const { project } = Astro.props;
         </section>)}
       </div>
       {project.slug === 'toolchain' && <ToolchainInstall />}
+      {project.slug === 'pt-term' && <section class="screenshots" aria-labelledby="screenshots-title">
+        <h2 id="screenshots-title">pt/Term on the pt/OS desktop</h2>
+        <p class="screenshot-context">These QEMU virt-arm screenshots show the development build with EmuDesk running behind the terminal windows. <a href="https://github.com/kelihlodversson/pt-term/pull/20">pt/Term #20</a> · <a href="https://github.com/kelihlodversson/ptOS/pull/1194">pt/OS #1194</a></p>
+        <figure>
+          <a href="/images/pt-term/terminal-desktop.png"><img src="/images/pt-term/terminal-desktop.png" width="1280" height="800" loading="lazy" alt="The pt/Term demo console displaying a directory listing, with EmuDesk and its file window visible behind it." /></a>
+          <figcaption>A native console program accepts keyboard input and lists files through its PTY.</figcaption>
+        </figure>
+        <figure>
+          <a href="/images/pt-term/job-control-desktop.png"><img src="/images/pt-term/job-control-desktop.png" width="1280" height="800" loading="lazy" alt="Two pt/Term windows on EmuDesk. The second reports a background job stopping with SIGTTIN and resuming in the foreground with SIGCONT." /></a>
+          <figcaption>The second session demonstrates stop and resume while the original console remains open.</figcaption>
+        </figure>
+      </section>}
       {project.slug === 'typeshelf' && <section class="screenshots" aria-labelledby="screenshots-title">
         <p class="eyebrow">Inside the app</p><h2 id="screenshots-title">TypeShelf on pt/OS</h2>
         <p class="screenshot-context">Original project screenshots from an earlier pt/OS build under QEMU virt-arm, showing scalable fonts in 32-bit colour. <a href="/features/graphics-fonts/#arm-desktop">See TypeShelf and RCS on the userspace ARM desktop.</a></p>

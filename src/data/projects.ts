@@ -57,13 +57,18 @@ export const projects = [
         source: { label: 'Terminal engine and AES event loop', url: 'https://github.com/kelihlodversson/pt-term#terminal-engine' },
       },
       {
-        title: 'Current PTY support',
-        text: 'The application opens a pseudoterminal and shows its slave path in the window title. Another program can open that path for terminal I/O. Starting shells with a controlling terminal and job control is still in development.',
-        source: { label: 'PTY sessions and current limitations', url: 'https://github.com/kelihlodversson/pt-term#pty-sessions' },
+        title: 'PTY sessions',
+        text: 'With TOSRUN configured, AES can launch a console program in pt/Term with its original arguments, environment and working directory. When a window is busy, pt/Term opens a new window with its own pseudoterminal in the same process.',
+        source: { label: 'Running console programs in pt/Term', url: 'https://github.com/kelihlodversson/pt-term#run' },
+      },
+      {
+        title: 'Job control preview',
+        text: 'The development build launches each console job in its own session with a controlling PTY. The foreground group receives Ctrl-C and Ctrl-Z. Background terminal access, window resize and hangup follow the job-control rules in the matching pt/OS build.',
+        source: { label: 'pt/Term job control preview', url: 'https://github.com/kelihlodversson/pt-term/pull/20' },
       },
       {
         title: 'Builds and testing',
-        text: 'The project builds native m68k, ARM and x32 binaries. The ARM QEMU smoke test launches PTTERM.PRG with its GEM resource and checks PTY input, terminal replies and clean exit.',
+        text: 'The project builds native m68k, ARM and x32 binaries. Ubuntu CI runs the packaged GEM application in QEMU on all three targets. The job control smoke test checks foreground signals, background I/O, stop and resume, resize and hangup.',
         source: { label: 'Build and staging instructions', url: 'https://github.com/kelihlodversson/pt-term#build-and-stage' },
       },
     ],
