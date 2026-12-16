@@ -48,13 +48,13 @@ export const projects = [
   {
     slug: 'pt-term', group: 'projects', name: 'pt/Term', wordmark: '/pt-term-wordmark.svg', category: 'Subproject',
     tagline: 'A terminal emulator for the pt/OS desktop.',
-    summary: 'A native GEM terminal in development, built on libvterm and pt/OS pseudoterminals.',
+    summary: 'A native GEM terminal built on libvterm and pt/OS pseudoterminals, with ANSI and Atari VT52 emulation and interactive EmuCON.',
     repository: 'https://github.com/kelihlodversson/pt-term',
     sections: [
       {
-        title: 'Terminal engine',
-        text: 'pt/Term uses libvterm to parse UTF-8 text and terminal control sequences. Native AES delivers keyboard input, window events and pseudoterminal readiness through one event loop.',
-        source: { label: 'Terminal engine and AES event loop', url: 'https://github.com/kelihlodversson/pt-term#terminal-engine' },
+        title: 'Terminal modes and character sets',
+        text: 'Each window has its own Terminal and Encoding settings. Terminal offers Auto, ANSI and Atari VT52, including Atari console controls and TosWin2 color extensions. Encoding offers Auto, UTF-8 and Atari ST. New windows start with Auto for both. In Auto, the terminal switches to Atari VT52 when it recognizes an Atari-specific sequence, and the encoding is detected from the first identifiable non-ASCII text.',
+        source: { label: 'Terminal and encoding settings', url: 'https://github.com/kelihlodversson/pt-term#terminal-settings' },
       },
       {
         title: 'PTY sessions',
@@ -62,14 +62,19 @@ export const projects = [
         source: { label: 'Running console programs in pt/Term', url: 'https://github.com/kelihlodversson/pt-term#run' },
       },
       {
-        title: 'Job control preview',
-        text: 'The development build launches each console job in its own session with a controlling PTY. The foreground group receives Ctrl-C and Ctrl-Z. Background terminal access, window resize and hangup follow the job-control rules in the matching pt/OS build.',
-        source: { label: 'pt/Term job control preview', url: 'https://github.com/kelihlodversson/pt-term/pull/20' },
+        title: 'Run EmuCON in a window',
+        text: 'With TOSRUN set to the path to PTTERM.PRG on a compatible pt/OS build, launch EMUCON.TOS from EmuDesk. pt/OS routes EmuCON’s BIOS console input and output through the window’s PTY. Auto selects Atari VT52 for a routed EmuCON launch and filters arrow escape sequences during raw input for compatibility with the BIOS editor. Choose ANSI or Atari VT52 to pass the corresponding arrow sequences to raw-mode programs started from EmuCON.',
+        source: { label: 'EmuCON launch instructions', url: 'https://github.com/kelihlodversson/pt-term#run' },
+      },
+      {
+        title: 'Job control',
+        text: 'Each routed console launch starts a session with its own controlling PTY. The foreground group receives Ctrl-C and Ctrl-Z. Background terminal access, window resize and hangup follow the job-control rules in the matching pt/OS build.',
+        source: { label: 'pt/Term job control implementation', url: 'https://github.com/kelihlodversson/pt-term/pull/20' },
       },
       {
         title: 'Builds and testing',
-        text: 'The project builds native m68k, ARM and x32 binaries. Ubuntu CI runs the packaged GEM application in QEMU on all three targets. The job control smoke test checks foreground signals, background I/O, stop and resume, resize and hangup.',
-        source: { label: 'Build and staging instructions', url: 'https://github.com/kelihlodversson/pt-term#build-and-stage' },
+        text: 'The project builds native m68k, ARM and x32 binaries. Ubuntu CI runs the packaged GEM application in QEMU on all three targets. The smoke tests exercise interactive EmuCON, ANSI and Atari VT52 arrow keys in a raw foreground command, and job control.',
+        source: { label: 'QEMU smoke tests', url: 'https://github.com/kelihlodversson/pt-term#qemu-smoke-test' },
       },
     ],
   },
