@@ -26,30 +26,30 @@ const { project } = Astro.props;
       {project.slug === 'toolchain' && <ToolchainInstall />}
       {project.slug === 'pt-term' && <section class="screenshots" aria-labelledby="screenshots-title">
         <h2 id="screenshots-title">pt/Term on the pt/OS desktop</h2>
-        <p class="screenshot-context">Captured on pt/OS under ARM QEMU with EmuDesk behind the terminal windows.</p>
+        <p class="screenshot-context">Captured on ptOS under ARM QEMU with EmuDesk behind the terminal windows.</p>
         <figure>
-          <a href="/images/pt-term/emucon-terminal-menu.png?v=menu-separator"><img src="/images/pt-term/emucon-terminal-menu.png?v=menu-separator" width="1280" height="800" loading="lazy" alt="EmuCON in pt/Term showing the output of help mkdir, with the Terminal menu open and an EmuDesk file window visible behind it." /></a>
-          <figcaption>EmuCON responds to <code>help mkdir</code>. The Terminal menu offers Auto, ANSI and Atari VT52 for this window. <a href="https://github.com/kelihlodversson/pt-term/pull/22">Terminal modes in pt/Term #22</a></figcaption>
+          <a href="/images/pt-term/emucon-terminal-menu.png?v=menu-separator"><img src="/images/pt-term/emucon-terminal-menu.png?v=menu-separator" width="1280" height="800" loading="lazy" alt="EmuCON in ptTerm showing the output of help mkdir, with the Terminal menu open and an EmuDesk file window visible behind it." /></a>
+          <figcaption>EmuCON responds to <code>help mkdir</code>. The Terminal menu offers Auto, ANSI and Atari VT52 for this window. <a href="https://github.com/kelihlodversson/ptTerm/pull/22">Terminal modes in ptTerm #22</a></figcaption>
         </figure>
         <figure>
-          <a href="/images/pt-term/terminal-desktop.png?v=menu-separator"><img src="/images/pt-term/terminal-desktop.png?v=menu-separator" width="1280" height="800" loading="lazy" alt="The pt/Term demo console displaying a directory listing, with EmuDesk and its file window visible behind it." /></a>
+          <a href="/images/pt-term/terminal-desktop.png?v=menu-separator"><img src="/images/pt-term/terminal-desktop.png?v=menu-separator" width="1280" height="800" loading="lazy" alt="The ptTerm demo console displaying a directory listing, with EmuDesk and its file window visible behind it." /></a>
           <figcaption>A native console program accepts keyboard input and lists files through its PTY.</figcaption>
         </figure>
         <figure>
-          <a href="/images/pt-term/job-control-desktop.png?v=menu-separator"><img src="/images/pt-term/job-control-desktop.png?v=menu-separator" width="1280" height="800" loading="lazy" alt="Two pt/Term windows on EmuDesk. The second reports a background job stopping with SIGTTIN and resuming in the foreground with SIGCONT." /></a>
-          <figcaption>The second session demonstrates stop and resume while the original console remains open. <a href="https://github.com/kelihlodversson/ptOS/pull/1194">Job control in pt/OS #1194</a></figcaption>
+          <a href="/images/pt-term/job-control-desktop.png?v=menu-separator"><img src="/images/pt-term/job-control-desktop.png?v=menu-separator" width="1280" height="800" loading="lazy" alt="Two ptTerm windows on EmuDesk. The second reports a background job stopping with SIGTTIN and resuming in the foreground with SIGCONT." /></a>
+          <figcaption>The second session demonstrates stop and resume while the original console remains open. <a href="https://github.com/kelihlodversson/ptOS/pull/1194">Job control in ptOS #1194</a></figcaption>
         </figure>
       </section>}
       {project.slug === 'typeshelf' && <section class="screenshots" aria-labelledby="screenshots-title">
         <p class="eyebrow">Inside the app</p><h2 id="screenshots-title">TypeShelf on pt/OS</h2>
-        <p class="screenshot-context">Original project screenshots from an earlier pt/OS build under QEMU virt-arm, showing scalable fonts in 32-bit colour. <a href="/features/graphics-fonts/#arm-desktop">See TypeShelf and RCS on the userspace ARM desktop.</a></p>
-        <figure><a href="/images/typeshelf/screenshot-icons.png"><img src="/images/typeshelf/screenshot-icons.png" width="804" height="260" loading="lazy" alt="TypeShelf on pt/OS showing installed font families in its Icons overview." /></a><figcaption>Icons view — browse installed fonts by family.</figcaption></figure>
-        <figure><a href="/images/typeshelf/screenshot-specimen.png"><img src="/images/typeshelf/screenshot-specimen.png" width="804" height="604" loading="lazy" alt="TypeShelf on pt/OS displaying a font specimen and its character grid." /></a><figcaption>Specimen view — preview a typeface and explore its characters.</figcaption></figure>
+        <p class="screenshot-context">Original project screenshots from an earlier ptOS build under QEMU virt-arm, showing scalable fonts in 32-bit colour. <a href="/features/graphics-fonts/#arm-desktop">See TypeShelf and RCS on the userspace ARM desktop.</a></p>
+        <figure><a href="/images/typeshelf/screenshot-icons.png"><img src="/images/typeshelf/screenshot-icons.png" width="804" height="260" loading="lazy" alt="TypeShelf on ptOS showing installed font families in its Icons overview." /></a><figcaption>Icons view — browse installed fonts by family.</figcaption></figure>
+        <figure><a href="/images/typeshelf/screenshot-specimen.png"><img src="/images/typeshelf/screenshot-specimen.png" width="804" height="604" loading="lazy" alt="TypeShelf on ptOS displaying a font specimen and its character grid." /></a><figcaption>Specimen view — preview a typeface and explore its characters.</figcaption></figure>
         <p class="image-credit">Screenshots from the <a href="https://github.com/kelihlodversson/TypeShelf#screenshots">TypeShelf repository</a>.</p>
       </section>}
       <aside class="project-note">This page introduces the project. Its <a href={project.repository}>repository</a> is the authoritative source for current capabilities, build instructions and limitations.</aside>
     </main>
-    <footer><p>pt/OS is derived from <a href="https://github.com/emutos/emutos">EmuTOS</a>.</p><a href="/">Back to pt/OS</a></footer>
+    <footer><p>ptOS is derived from <a href="https://github.com/emutos/emutos">EmuTOS</a>.</p><a href="/">Back to ptOS</a></footer>
   </div>
 </Layout>
 

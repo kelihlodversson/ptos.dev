@@ -24,7 +24,7 @@ const reviewDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZon
       {feature.diagram && <FeatureDiagram kind={feature.diagram} />}
       {feature.image === 'qed-fslx' && <figure class="feature-screenshot" id="qed-fslx">
         <a href="/images/features/arm-qed-fslx.png"><img src="/images/features/arm-qed-fslx.png" width="1280" height="800" alt="QED editing qed.cfg with the Open files selector in front. A long example.txt and Another long example.txt are both highlighted." /></a>
-        <figcaption>The unmodified 68k version of QED running through <a href="/projects/paratos/">ParaTOS</a> on pt/OS in QEMU virt-arm. Select the screenshot to view the full 1280 × 800 desktop.</figcaption>
+        <figcaption>The unmodified 68k version of QED running through <a href="/projects/paratos/">ParaTOS</a> on ptOS in QEMU virt-arm. Select the screenshot to view the full 1280 × 800 desktop.</figcaption>
       </figure>}
       {feature.image === 'x32-desktop' && <figure class="feature-screenshot" id="x32-desktop">
         <a href="/images/features/x32-typeshelf-and-rcs.png"><img src="/images/features/x32-typeshelf-and-rcs.png" width="1280" height="800" alt="TypeShelf displaying DejaVu font samples in front of an RCS window with GEM dialog, menu and alert resource trees." /></a>
@@ -58,10 +58,10 @@ const reviewDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZon
         </li>)}</ul>
         <p class="issue-review">Status checked <time datetime={issuesReviewedAt}>{reviewDate}</time>. GitHub has the latest status and discussion.</p>
       </section>}
-      {feature.image === 'aes' && <figure class="feature-screenshot"><a href="/images/features/libaes-objects.png"><img src="/images/features/libaes-objects.png" width="1280" height="800" loading="lazy" alt="pt/OS libaes object-rendering demonstration showing classic GEM buttons, object states and an editable text field drawn in user mode." /></a><figcaption>Real libaes object-rendering demonstration from the <a href={`${sourceRoot}doc/screenshots/libaes-objects.png`}>pt/OS source repository</a>. It illustrates userspace object painting, not complete application or extension compatibility.</figcaption></figure>}
+      {feature.image === 'aes' && <figure class="feature-screenshot"><a href="/images/features/libaes-objects.png"><img src="/images/features/libaes-objects.png" width="1280" height="800" loading="lazy" alt="ptOS libaes object-rendering demonstration showing classic GEM buttons, object states and an editable text field drawn in user mode." /></a><figcaption>Real libaes object-rendering demonstration from the <a href={`${sourceRoot}doc/screenshots/libaes-objects.png`}>ptOS source repository</a>. It illustrates userspace object painting, not complete application or extension compatibility.</figcaption></figure>}
       <section class="feature-evidence" aria-labelledby="evidence-title"><p class="eyebrow">Go deeper</p><h2 id="evidence-title">Documentation &amp; evidence</h2><ul>{feature.sources.map(source => <li><a href={source.url ?? `${sourceRoot}${source.path}`}>{source.label}</a></li>)}</ul><p>The linked sources describe implementation scope and known limits. Check their current status before choosing a configuration.</p></section>
       <nav class="feature-related" aria-label="Related topics">{feature.related.map(link => <a href={link.href}>{link.label} <span aria-hidden="true">→</span></a>)}<a href="/features/">All features &amp; ambitions <span aria-hidden="true">→</span></a></nav>
     </main>
-    <footer><p>pt/OS is derived from <a href="https://github.com/emutos/emutos">EmuTOS</a>.</p><a href="https://github.com/kelihlodversson/pTOS/issues">Follow development</a></footer>
+    <footer><p>ptOS is derived from <a href="https://github.com/emutos/emutos">EmuTOS</a>.</p><a href="https://github.com/kelihlodversson/pTOS/issues">Follow development</a></footer>
   </div>
 </Layout>
