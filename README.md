@@ -134,7 +134,7 @@ All site pages were reviewed on 2026-12-08 against these default-branch revision
 | Repository | Revision |
 | --- | --- |
 | ptOS | [`ec21a5888403f3da9677daca3dea697b85a3ad59`](https://github.com/kelihlodversson/pTOS/commit/ec21a5888403f3da9677daca3dea697b85a3ad59) |
-| ptLibc | [`2ea52d21c251d142b964612d72c60cca3f94010b`](https://github.com/kelihlodversson/pt-libc/commit/2ea52d21c251d142b964612d72c60cca3f94010b) |
+| ptLibc | [`2ea52d21c251d142b964612d72c60cca3f94010b`](https://github.com/kelihlodversson/ptLibc/commit/2ea52d21c251d142b964612d72c60cca3f94010b) |
 | ParaTOS | [`5cee4142dcc07f66e2ec77b88e949139b1692a30`](https://github.com/SapionAps/ParaTos/commit/5cee4142dcc07f66e2ec77b88e949139b1692a30) |
 
 Update `sourceRevision` in `src/data/features.ts` after rechecking the evidence
