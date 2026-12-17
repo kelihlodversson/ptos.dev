@@ -22,6 +22,10 @@ const reviewDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZon
         <p class="project-summary">{feature.summary}</p>
       </div>
       {feature.diagram && <FeatureDiagram kind={feature.diagram} />}
+      {feature.image === 'qed-fslx' && <figure class="feature-screenshot" id="qed-fslx">
+        <a href="/images/features/arm-qed-fslx.png"><img src="/images/features/arm-qed-fslx.png" width="1280" height="800" alt="QED editing qed.cfg with the Open files selector in front. A long example.txt and Another long example.txt are both highlighted." /></a>
+        <figcaption>The unmodified 68k version of QED running through <a href="/projects/paratos/">ParaTOS</a> on pt/OS in QEMU virt-arm. Select the screenshot to view the full 1280 × 800 desktop.</figcaption>
+      </figure>}
       {feature.image === 'x32-desktop' && <figure class="feature-screenshot" id="x32-desktop">
         <a href="/images/features/x32-typeshelf-and-rcs.png"><img src="/images/features/x32-typeshelf-and-rcs.png" width="1280" height="800" alt="TypeShelf displaying DejaVu font samples in front of an RCS window with GEM dialog, menu and alert resource trees." /></a>
         <figcaption><a href="/apps/typeshelf/">TypeShelf</a> and <a href="/apps/rcs/">RCS</a> running at the same time on the x32 EmuDesk desktop in QEMU at 1280 × 800. Select the screenshot to view it at full size.</figcaption>

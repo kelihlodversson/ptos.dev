@@ -1,5 +1,6 @@
 const sourceRevision = 'aa7a5fd218d76e8ec1f90b3f3bc5621cc751af92';
 export const sourceRoot = `https://github.com/kelihlodversson/pTOS/blob/${sourceRevision}/`;
+const aesSources = 'https://github.com/kelihlodversson/ptOS/blob/0daf9e41c5eb3bc702954407d84cb275edffbb94/';
 export const features = [
   {
     slug: 'portable-architecture', title: 'Portable architecture', shortTitle: 'Multiple architectures',
@@ -59,7 +60,30 @@ export const features = [
       { label: 'Merged ARM and m68k desktop port', url: 'https://github.com/kelihlodversson/pTOS/pull/1131' },
       { label: 'Timer preemption and supported user contexts', path: 'doc/native-timer-preemption.txt' },
     ],
-    related: [{ label: 'Desktop screenshots', href: '/features/graphics-fonts/#x32-desktop' }, { label: 'Platform status', href: '/features/platforms/' }, { label: 'Address spaces', href: '/features/address-spaces/' }, { label: 'RCS integration', href: '/apps/rcs/' }],
+    related: [{ label: 'Built-in AES extensions', href: '/features/aes-extensions/' }, { label: 'Desktop screenshots', href: '/features/graphics-fonts/#x32-desktop' }, { label: 'Platform status', href: '/features/platforms/' }, { label: 'Address spaces', href: '/features/address-spaces/' }, { label: 'RCS integration', href: '/apps/rcs/' }],
+  },
+  {
+    slug: 'aes-extensions', title: 'Built-in AES extensions', shortTitle: 'AES extensions',
+    tagline: 'Open two files in one go, even in a classic 68k editor.',
+    status: 'Available', scope: 'Selected extensions on pt/OS desktop builds with libaes', pillar: false, diagram: '', image: 'qed-fslx',
+    summary: 'When you choose Open in QED, the editor asks GEM’s Application Environment Services (AES) which features are available. On pt/OS, QED finds the MagiC-compatible extended file selector (FSLX). You can select several files by their long names and open them together.',
+    sections: [
+      { title: 'One selector, two interfaces', text: 'Classic programs that call fsel_input or fsel_exinput see the same long filenames as QED. When you choose a file, pt/OS returns the directory and filename using the 8.3 aliases supplied by the filesystem. If an entry has no short alias, it remains visible but cannot be selected through the classic interface.' },
+      { title: 'Selecting several files', text: 'In QED’s Open files window, hold Shift or Control while clicking additional files, then choose OK. Click the left side of the list heading to change the sort order. The right side cycles through the filename filters supplied by the application.' },
+      { title: 'Using FSLX in an application', text: 'Check bit 3 of the first result word from appl_getinfo(7). If set, call fslx_do for a modal dialog, or use fslx_open and pass events to fslx_evnt to keep handling other windows. Request GETMULTI to allow multiple selections. After OK, the first name is in the filename buffer. Read the remaining names with fslx_getnxtfile. Call fslx_close even after Cancel.' },
+      { title: 'Finding running applications', text: 'A GEM program can use appl_search to list applications and accessories or locate the current desktop. The MiNT extensions to appl_find translate between a process ID and an AES application ID. This lets a program that knows a process ID find the right destination for an AES message.' },
+      { title: 'Messages and shutdown', text: 'A launcher can request a CH_EXIT notification when a child finishes. During an orderly shutdown, applications that support AP_TERM can close their windows and release resources. Native pt/OS applications can also send variable-length messages and check the sender and size before reading the payload.' },
+      { title: 'Dialogs and colour icons', text: 'pt/OS draws the standard 3D object styles and supports MultiTOS objc_sysvar queries for their colours and offsets. Applications can load version 4 resource files with packed colour icons. A standalone menu_popup is available, while attached and nested submenus remain unsupported.' },
+      { title: 'Native launch arguments', text: 'Native programs can use shel_writeve to pass an argument list and environment to a new program. The child can retrieve them with shel_readve. A filename containing spaces stays together as one argument without the launcher having to quote it in a TOS command tail.' },
+    ],
+    sources: [
+      { label: 'File selector API and classic 8.3 behaviour', url: `${aesSources}doc/cuis.txt#L2511-L2580` },
+      { label: 'AES compatibility by function', url: `${aesSources}doc/libaes-compatibility.md` },
+      { label: 'Native messages and classic AES adapters', url: `${aesSources}doc/libaes-messaging.md` },
+      { label: 'Shell launch modes and shutdown', url: `${aesSources}doc/libaes-shell-compatibility.md` },
+      { label: 'QED and the ParaTOS 68k selector tests', url: 'https://github.com/SapionAps/ParaTos/pull/70' },
+    ],
+    related: [{ label: 'Userspace AES', href: '/features/userspace-aes/' }, { label: 'TOS & GEM compatibility', href: '/features/tos-gem/' }, { label: 'ParaTOS', href: '/projects/paratos/' }],
   },
   {
     slug: 'native-applications', title: 'Native applications & ELF', shortTitle: 'Native applications & ELF',
@@ -100,7 +124,7 @@ export const features = [
       { title: 'Colour icon resources', text: 'Libaes loads classic resources and version 4 packed colour icons, including the resource format used by GFA-Basic Editor. Extended resource headers and embedded palettes remain separate compatibility work.' },
     ],
     sources: [{ label: 'Project origins and compatibility direction', path: 'doc/ptos.txt' }, { label: 'Standard GEM bindings and compatibility inventory', path: 'doc/libaes-compatibility.md' }, { label: 'Native directory descriptors and legacy search', path: 'doc/dreadents.md' }, { label: 'Version 4 resource compatibility fixes', url: 'https://github.com/kelihlodversson/pTOS/pull/1132' }],
-    related: [{ label: 'ParaTOS', href: '/projects/paratos/' }, { label: 'Userspace AES', href: '/features/userspace-aes/' }],
+    related: [{ label: 'Built-in AES extensions', href: '/features/aes-extensions/' }, { label: 'ParaTOS', href: '/projects/paratos/' }, { label: 'Userspace AES', href: '/features/userspace-aes/' }],
   },
   {
     slug: 'hardware-devices', title: 'Hardware & devices', shortTitle: 'Hardware & devices',
