@@ -1,6 +1,6 @@
 # ptos.dev
 
-The official pt/OS landing page: **https://ptos.dev**. pt/OS is a portable,
+The official ptOS landing page: **https://ptos.dev**. ptOS is a portable,
 TOS-compatible operating system derived from EmuTOS. Its source and development
 activity live at https://github.com/kelihlodversson/pTOS.
 
@@ -35,7 +35,8 @@ The favicon uses `pt/` using the GEM desktop green.
 
 Keep future pages in `src/pages/` and reuse the layout. The Programmer’s Reference
 is maintained at https://docs.ptos.dev/ and linked from the shared navigation and
-homepage. Verify technical claims against the pt/OS source before changing copy.
+homepage. Verify technical claims against the ptOS source before changing copy.
+Follow the [design book’s project naming conventions](https://github.com/kelihlodversson/ptOS/blob/master/doc/design-book.md#project-names) when editing titles and prose.
 
 ## Deployment and domain
 
@@ -132,8 +133,8 @@ All site pages were reviewed on 2026-12-08 against these default-branch revision
 
 | Repository | Revision |
 | --- | --- |
-| pt/OS | [`ec21a5888403f3da9677daca3dea697b85a3ad59`](https://github.com/kelihlodversson/pTOS/commit/ec21a5888403f3da9677daca3dea697b85a3ad59) |
-| pt/libc | [`2ea52d21c251d142b964612d72c60cca3f94010b`](https://github.com/kelihlodversson/pt-libc/commit/2ea52d21c251d142b964612d72c60cca3f94010b) |
+| ptOS | [`ec21a5888403f3da9677daca3dea697b85a3ad59`](https://github.com/kelihlodversson/pTOS/commit/ec21a5888403f3da9677daca3dea697b85a3ad59) |
+| ptLibc | [`2ea52d21c251d142b964612d72c60cca3f94010b`](https://github.com/kelihlodversson/pt-libc/commit/2ea52d21c251d142b964612d72c60cca3f94010b) |
 | ParaTOS | [`5cee4142dcc07f66e2ec77b88e949139b1692a30`](https://github.com/SapionAps/ParaTos/commit/5cee4142dcc07f66e2ec77b88e949139b1692a30) |
 
 Update `sourceRevision` in `src/data/features.ts` after rechecking the evidence
@@ -143,11 +144,11 @@ documentation for emulated AES. The ARM and m68k desktop profiles target QEMU.
 The Falcon screenshot uses a local truecolor ROM build. Standard Atari, Amiga
 and Raspberry Pi release profiles boot EmuCON.
 
-The platform page documents the pt/OS 1.0 target policy in kernel issue #644.
+The platform page documents the ptOS 1.0 target policy in kernel issue #644.
 The platform page links to the maintained target matrix and to the archived
 pre-cutover source at the kernel repository’s `last-non-mmu` tag.
 
-`public/images/features/libaes-objects.png` comes from pt/OS's
+`public/images/features/libaes-objects.png` comes from ptOS's
 `doc/screenshots/`. The graphics feature page shows TypeShelf and RCS on x32,
 ARM and Falcon. The compatibility page shows GFA-Basic Editor via ParaTOS on
 x32. The TypeShelf page preserves the original project screenshots.

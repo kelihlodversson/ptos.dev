@@ -22,7 +22,7 @@ export const featureIssues: Record<string, FeatureIssue[]> = {
     {"number": 886, "title": "libaes: finish extended window and clipboard compatibility", "url": "https://github.com/kelihlodversson/pTOS/issues/886", "summary": "Complete applicable extended window and clipboard behavior.", "status": "Open"},
   ],
   "native-applications": [
-    {"number": 673, "title": "Complete shared pt/libc (libc.so) integration for native ELF applications", "url": "https://github.com/kelihlodversson/pTOS/issues/673", "summary": "Track wider integration and packaging of the existing shared pt/libc runtime.", "status": "Open"},
+    {"number": 673, "title": "Complete shared pt/libc (libc.so) integration for native ELF applications", "url": "https://github.com/kelihlodversson/pTOS/issues/673", "summary": "Track wider integration and packaging of the existing shared ptLibc runtime.", "status": "Open"},
     {"number": 1128, "title": "[ELF/SDK] Complete dlopen/dlsym/dlclose/dlerror and runtime DSO lifecycle", "url": "https://github.com/kelihlodversson/pTOS/issues/1128", "summary": "Extend the existing native loader’s runtime API and shared-library lifecycle support.", "status": "Open"},
     {"number": 83, "title": "Add ELF64 userspace and a native 64-bit process ABI", "url": "https://github.com/kelihlodversson/pTOS/issues/83", "summary": "Define ELF64 loading and a native 64-bit userspace ABI alongside ELF32 support.", "status": "Open"},
   ],

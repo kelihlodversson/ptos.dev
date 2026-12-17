@@ -3,13 +3,13 @@ import FeatureDiagram from '../../components/FeatureDiagram.astro';
 import Layout from '../../layouts/Layout.astro';
 import { sourceRoot } from '../../data/features';
 ---
-<Layout title="Modernizing TOS | pt/OS" description="How pt/OS adds protected processes, native ELF and userspace GEM while keeping familiar TOS and GEM source interfaces available.">
+<Layout title="Modernizing TOS | pt/OS" description="How ptOS adds protected processes, native ELF and userspace GEM while keeping familiar TOS and GEM source interfaces available.">
   <div class="site-shell">
     <main id="main" class="project-page feature-detail">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/features/">Features &amp; Ambitions</a></nav>
       <div class="project-intro">
         <h1>Modernizing TOS</h1>
-        <p class="feature-lead">pt/OS brings the TOS and GEM programming model to protected, portable systems. Existing source can keep familiar calls wherever the SDK implements them.</p>
+        <p class="feature-lead">ptOS brings the TOS and GEM programming model to protected, portable systems. Existing source can keep familiar calls wherever the SDK implements them.</p>
         <nav class="section-links" aria-label="On this page">
           <a href="#modernization">Modernization</a>
           <a href="#source-compatibility">Source compatibility</a>
@@ -37,7 +37,7 @@ import { sourceRoot } from '../../data/features';
           </div>
           <div>
             <dt>Directory entries on ordinary descriptors</dt>
-            <dd>GEMDOS uses XFS and per-process file tables. XFS enforces Unix-style ownership and permissions where supported. Applications can use <code>Dreadents</code> to read batches of directory entries from a directory descriptor. pt/libc uses this interface for <code>readdir</code> on native pt/OS.</dd>
+            <dd>GEMDOS uses XFS and per-process file tables. XFS enforces Unix-style ownership and permissions where supported. Applications can use <code>Dreadents</code> to read batches of directory entries from a directory descriptor. ptLibc uses this interface for <code>readdir</code> on native ptOS.</dd>
           </div>
           <div>
             <dt>Unix98 pseudoterminals</dt>
@@ -50,11 +50,11 @@ import { sourceRoot } from '../../data/features';
 
       <section id="source-compatibility" class="architecture-section" aria-labelledby="compatibility-title">
         <h2 id="compatibility-title">Source compatibility</h2>
-        <p>Rebuild for the target with the pt/OS SDK. The call names and resource conventions below let applications reuse source across TOS and pt/OS, within the supported API and format coverage.</p>
+        <p>Rebuild for the target with the ptOS SDK. The call names and resource conventions below let applications reuse source across TOS and ptOS, within the supported API and format coverage.</p>
         <dl class="architecture-topics">
           <div>
             <dt>Keep familiar GEMDOS calls</dt>
-            <dd>pt/libc exposes names such as <code>Fopen</code>, <code>Fread</code> and <code>Fclose</code>. It also translates supported pathname-based <code>Pexec</code> calls to <code>Pexecve</code> on ARM and x32 and retains classic <code>Fsfirst</code> and <code>Fsnext</code> searches. Native file descriptors are signed 32-bit values, so code that stores handles in 16-bit <code>WORD</code> variables or arrays needs to use <code>gemdos_fd_t</code> where the native binding requires it.</dd>
+            <dd>ptLibc exposes names such as <code>Fopen</code>, <code>Fread</code> and <code>Fclose</code>. It also translates supported pathname-based <code>Pexec</code> calls to <code>Pexecve</code> on ARM and x32 and retains classic <code>Fsfirst</code> and <code>Fsnext</code> searches. Native file descriptors are signed 32-bit values, so code that stores handles in 16-bit <code>WORD</code> variables or arrays needs to use <code>gemdos_fd_t</code> where the native binding requires it.</dd>
           </div>
           <div>
             <dt>Reuse GEM bindings and resources</dt>
@@ -69,7 +69,7 @@ import { sourceRoot } from '../../data/features';
         <p class="architecture-links"><a href={`${sourceRoot}doc/native-fd-abi.txt`}>Native GEMDOS bindings</a> · <a href={`${sourceRoot}doc/libaes-compatibility.md`}>AES compatibility matrix</a> · <a href={`${sourceRoot}doc/binfmt.txt`}>Classic PRG launch</a></p>
       </section>
     </main>
-    <footer><p>pt/OS is derived from <a href="https://github.com/emutos/emutos">EmuTOS</a>.</p><a href="/features/">All features &amp; ambitions</a></footer>
+    <footer><p>ptOS is derived from <a href="https://github.com/emutos/emutos">EmuTOS</a>.</p><a href="/features/">All features &amp; ambitions</a></footer>
   </div>
 </Layout>
 
