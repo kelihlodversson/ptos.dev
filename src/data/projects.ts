@@ -1,3 +1,6 @@
+export const toolchainRepository = 'https://github.com/kelihlodversson/ptOS-toolchain';
+export const toolchainRelease = 'v1.0.7';
+
 export const projects = [
   {
     slug: 'paratos', group: 'projects', name: 'ParaTOS', category: 'Subproject',
@@ -15,15 +18,15 @@ export const projects = [
     slug: 'toolchain', group: 'projects', name: 'pt/OS toolchain', category: 'Subproject',
     tagline: 'The tools to build what comes next.',
     summary: 'GCC, GNU Binutils and a C SDK for ptOS applications and freestanding kernels on m68k, ARM and x86-64.',
-    repository: 'https://github.com/kelihlodversson/pTOS-toolchain',
+    repository: toolchainRepository,
     sections: [
       { title: 'A shared development kit', text: 'The ptOS toolchain brings together target-specific GCC and GNU Binutils builds, libgcc, ptLibc headers and libraries, and program startup objects. It provides a consistent starting point for building native C applications and the operating-system kernel.' },
       { title: 'Three target families', text: 'The SDK covers m68k ELF32 and MiNT PRG+ELF, ARM hard-float ELF32, and x32 for applications on x86-64. The x86-64 toolchain also provides an LP64 mode for freestanding kernel work. Match the target calling convention to the libraries and startup objects used by the application.' },
       { title: 'Ready to install', text: 'The stable SDK is available through the signed ptOS APT repository on Ubuntu and a Homebrew tap on macOS. Install all three targets together or choose a single SDK below. Source builds remain available for custom compiler versions.' },
       {
         title: 'C++20 on m68k, ARM and x32',
-        text: 'SDK v1.0.5 ships optional Debian packages for hosted C++20 with static libstdc++, exception handling and global initialization. The base SDK supports freestanding C++.',
-        source: { label: 'Hosted C++20 build instructions', url: 'https://github.com/kelihlodversson/pTOS-toolchain/blob/v1.0.5/README.md#compile-hosted-c20' },
+        text: 'The Debian release ships optional packages for hosted C++20 with static libstdc++, exception handling and global initialization. The base SDK supports freestanding C++.',
+        source: { label: 'Hosted C++20 build instructions', url: `${toolchainRepository}/blob/${toolchainRelease}/README.md#compile-hosted-c20` },
       },
       {
         title: 'Native file descriptors',
@@ -38,7 +41,7 @@ export const projects = [
     summary: 'On m68k, ARM and x32, ptLibc supplies the C headers, library functions and startup code that takes a program from launch to main().',
     repository: 'https://github.com/kelihlodversson/ptLibc',
     sections: [
-      { title: 'What the SDK links', text: 'The ptOS SDK v1.0.5 compiler supplies the matching startup object and libc.a for regular C application links. For native shared ELF builds, ptLibc also provides libc.so and libcmpt.so, with separate fastcall variants on m68k.' },
+      { title: 'What the SDK links', text: 'The ptOS SDK compiler supplies the matching startup object and libc.a for regular C application links. For native shared ELF builds, ptLibc also provides libc.so and libcmpt.so, with separate fastcall variants on m68k.' },
       { title: 'Classic Atari applications', text: 'ptLibc is the new name of the project’s C library, which was previously published as libcmini and is based on FreeMiNT’s libcmini. The m68k archive supports classic PRGs and falls back to MiNT directory handles or GEMDOS searches when Dreadents is unavailable, and to Pexec when Pexecve is unavailable. The shared ELF library and ARM and x32 archives use the native directory and launch APIs directly.' },
       { title: 'Native directories and legacy bindings', text: 'The library reads batches of UTF-8 directory records through Dreadents. A forked child that inherits a directory receives an independent position starting at the same entry. The native m68k ParaTOS backend uses libcmpt.so to implement classic MiNT directory and GEMDOS DTA calls in userspace.', source: { label: 'ptLibc directory searches and runtime conventions', url: 'https://github.com/kelihlodversson/ptLibc/blob/3a0c19ad6ddd1527986e96f72f2236c65993949d/README.md#directory-searches' } },
       { title: 'Updating builds for pt/libc', text: 'Change explicit archive references from libcmini.a to libc.a and linker options from -lcmini to -lc. For shared builds, install the matching libraries next to LD.SO in the target’s GEMSYS library directory.' },
