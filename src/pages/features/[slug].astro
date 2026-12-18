@@ -30,6 +30,10 @@ const reviewDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZon
         <a href="/images/features/x32-typeshelf-and-rcs.png"><img src="/images/features/x32-typeshelf-and-rcs.png" width="1280" height="800" alt="TypeShelf displaying DejaVu font samples in front of an RCS window with GEM dialog, menu and alert resource trees." /></a>
         <figcaption><a href="/apps/typeshelf/">TypeShelf</a> and <a href="/apps/rcs/">RCS</a> running at the same time on the x32 EmuDesk desktop in QEMU at 1280 × 800. Select the screenshot to view it at full size.</figcaption>
       </figure>}
+      {feature.image === 'x32-desktop' && <figure class="feature-screenshot" id="x32-teradesk">
+        <a href="/images/features/x32-teradesk-linear48.png"><img src="/images/features/x32-teradesk-linear48.png" width="1280" height="800" loading="lazy" alt="TeraDesk on ptOS with 48-pixel grayscale icons and QED displaying the ptOS README." /></a>
+        <figcaption>Native <a href="https://github.com/kelihlodversson/teradesk">TeraDesk</a> on ptOS x32 in QEMU. QED opens the ptOS README through <a href="/projects/paratos/">ParaTOS</a>. The capture uses the extended resource loader from <a href="https://github.com/kelihlodversson/ptOS/pull/1212">PR #1212</a> and the NVDI palette from XaAES. Linear.Gry48 icons by Lodovico Zanier, <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/">CC BY-NC-ND 3.0</a>.</figcaption>
+      </figure>}
       {feature.image === 'x32-desktop' && <section aria-labelledby="desktop-previews-title">
         <h2 id="desktop-previews-title">ARM and Falcon desktop previews</h2>
         <p>These emulator captures use the merged ARM and m68k desktop port. The Falcon capture also uses local ROM changes for VIDEL truecolor scanout. Standard Atari release profiles start EmuCON. <a href="https://github.com/kelihlodversson/pTOS/pull/1131">ARM and m68k desktop port</a></p>
