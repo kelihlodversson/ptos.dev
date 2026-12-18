@@ -1,20 +1,24 @@
 ---
+import { toolchainRelease, toolchainRepository } from '../data/projects';
+
 const apt = `curl -fsSL https://apt.ptos.dev/ptos-archive-keyring.gpg |
   sudo tee /usr/share/keyrings/ptos-archive-keyring.gpg >/dev/null
 echo 'deb [arch=amd64 signed-by=/usr/share/keyrings/ptos-archive-keyring.gpg] https://apt.ptos.dev stable main' |
   sudo tee /etc/apt/sources.list.d/ptos.list
 sudo apt update
 sudo apt install ptos-toolchain`;
-const brew = `brew tap kelihlodversson/ptos-toolchain https://github.com/kelihlodversson/pTOS-toolchain.git
-brew install kelihlodversson/ptos-toolchain/ptos-toolchain`;
+const brew = `brew tap kelihlodversson/ptos-toolchain ${toolchainRepository}.git
+brew install kelihlodversson/ptos-toolchain/ptos-m68k \\
+  kelihlodversson/ptos-toolchain/ptos-arm \\
+  kelihlodversson/ptos-toolchain/ptos-x86_64`;
 const check = `m68k-unknown-ptos-prgelf-gcc -dumpmachine
 arm-unknown-ptos-elf-gcc -dumpmachine
 x86_64-unknown-ptos-elfx32-gcc -dumpmachine`;
 ---
 <section class="toolchain-install" aria-labelledby="install-toolchain">
   <h2 id="install-toolchain">Install the toolchain</h2>
-  <p>Install the SDKs on your development computer to build ptOS applications and kernels. The v1.0.5 SDKs include GCC with g++, GNU Binutils, libgcc, the static C library and startup objects. <a href="/projects/pt-libc/">About ptLibc</a></p>
-  <p><a href="https://github.com/kelihlodversson/pTOS-toolchain/releases/tag/v1.0.5">Stable SDK release v1.0.5</a></p>
+  <p>The {toolchainRelease} SDKs include GCC 16.2.0 with g++, GNU Binutils 2.45, libgcc, ptLibc and startup objects. This release adds POSIX signal and interval timer bindings, including <code>sigaction</code>, <code>pthread_sigmask</code> and <code>setitimer</code>, for use with a compatible ptOS kernel.</p>
+  <p><a href={`${toolchainRepository}/releases/tag/${toolchainRelease}`}>Release notes and downloads for {toolchainRelease}</a> · <a href="/projects/pt-libc/">About ptLibc</a></p>
 
   <h3>Ubuntu 24.04 and 26.04 (amd64)</h3>
   <p>Add the signed APT repository once, then install all three target SDKs with the <code>ptos-toolchain</code> metapackage. You need <code>curl</code> and administrator access.</p>
@@ -26,20 +30,19 @@ x86_64-unknown-ptos-elfx32-gcc -dumpmachine`;
     <li>x86-64 / x32: <code>sudo apt install ptos-sdk-x86-64</code></li>
   </ul>
   <p>For hosted C++20, install the matching <code>ptos-cxx-m68k</code>, <code>ptos-cxx-arm</code> or <code>ptos-cxx-x86-64</code> package.</p>
-  <p>All three SDKs can coexist. Their target-prefixed commands are available without changing PATH. Other Debian/Ubuntu hosts have not been validated; check the <a href="https://github.com/kelihlodversson/pTOS-toolchain/blob/main/packaging/README.md#host-support-and-runtime-compatibility">host support matrix</a> before installing.</p>
+  <p>All three SDKs can coexist. Their target-prefixed commands are available without changing PATH. See the <a href={`${toolchainRepository}/blob/${toolchainRelease}/packaging/README.md#host-support-and-runtime-compatibility`}>host support matrix</a> for runtime requirements.</p>
 
   <h3>macOS (Homebrew)</h3>
   <p>Run these commands after installing Homebrew and Apple’s Command Line Tools.</p>
   <pre><code>{brew}</code></pre>
-  <p>For a single target, replace the final formula name with <code>ptos-m68k</code>, <code>ptos-arm</code> or <code>ptos-x86_64</code>. Prebuilt bottles cover Apple Silicon on macOS 26 (Tahoe) with Homebrew in <code>/opt/homebrew</code>. Other configurations may build from source and have not been validated by those tests.</p>
-  <p>The v1.0.5 release provides bottles for all three targets. <a href="https://github.com/kelihlodversson/pTOS-toolchain/blob/main/homebrew/README.md">Homebrew bottle support and provenance</a></p>
+  <p>The {toolchainRelease} bottles cover all three targets on Apple Silicon with macOS 26 (Tahoe) and Homebrew in <code>/opt/homebrew</code>. For one target, install just its formula from the command above. If you already have the tap, run <code>brew update</code> to pick up the current formulae. <a href={`${toolchainRepository}/blob/main/homebrew/README.md`}>Homebrew bottle support and provenance</a></p>
 
   <h3>Check your installation</h3>
   <p>After installing all three SDKs, run:</p>
   <pre><code>{check}</code></pre>
   <p>Each command prints its corresponding target name, <code>m68k-unknown-ptos-prgelf</code>, <code>arm-unknown-ptos-elf</code> or <code>x86_64-unknown-ptos-elfx32</code>.</p>
-  <p>For m68k GEMDOS PRG/ELF output, pass <code>-mmintelf</code> when linking; the default output is plain ELF. Continue with the <a href="https://github.com/kelihlodversson/pTOS-toolchain#build-a-c-application">C application examples</a> or <a href="https://github.com/kelihlodversson/pTOS-toolchain#build-the-ptos-kernel">ptOS kernel setup</a> for the required build tools and configuration.</p>
-  <p>APT retains a bounded selection of recent stable versions. Historical Debian packages remain available in <a href="https://github.com/kelihlodversson/pTOS-toolchain/releases">GitHub Releases</a>. The <a href="https://github.com/kelihlodversson/pTOS-toolchain#build">source-build instructions</a> cover custom compiler versions.</p>
+  <p>For m68k GEMDOS PRG/ELF output, pass <code>-mmintelf</code> when linking. The default output is plain ELF. Continue with the <a href={`${toolchainRepository}#build-a-c-application`}>C application examples</a> or <a href={`${toolchainRepository}#build-the-ptos-kernel`}>ptOS kernel setup</a> for the required build tools and configuration.</p>
+  <p>APT retains a selection of recent stable versions. Historical Debian packages remain available in <a href={`${toolchainRepository}/releases`}>GitHub Releases</a>. The <a href={`${toolchainRepository}#build`}>source-build instructions</a> cover custom compiler versions.</p>
 </section>
 
 <style>
