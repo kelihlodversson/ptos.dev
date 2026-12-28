@@ -1,0 +1,195 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const groups = [
+  {
+    id: 'classic-apps',
+    title: 'Classic GEM applications',
+    screenshots: [
+      {
+        title: 'ORCS 2.18',
+        src: '/images/features/x32-orcs-resource-editor.png',
+        width: 1280, height: 800, featured: true,
+        alt: 'The ORCS resource editor with ORCS.RSC open, showing an index of dialog trees and strings.',
+        caption: 'The classic m68k ORCS resource editor opening ORCS.RSC through ParaTOS on ptOS/x32 in QEMU.',
+      },
+      {
+        title: 'QED and the extended file selector',
+        src: '/images/features/arm-qed-fslx.png',
+        width: 1280, height: 800,
+        alt: 'QED editing qed.cfg with two files selected in the Open files dialog.',
+        caption: 'The m68k QED editor running through ParaTOS on ptOS in QEMU virt-arm.',
+      },
+      {
+        title: 'GFA-Basic Editor',
+        src: '/images/features/x32-gbe-editor.png',
+        width: 1280, height: 800,
+        alt: 'GFA-Basic Editor in an untitled window with a PRINT statement.',
+        caption: 'The original m68k editor running through ParaTOS on the x32 EmuDesk desktop in QEMU.',
+      },
+    ],
+  },
+  {
+    id: 'desktops',
+    title: 'Desktops and graphics',
+    screenshots: [
+      {
+        title: 'EmuDesk on x32',
+        src: '/images/features/x32-typeshelf-and-rcs.png',
+        width: 1280, height: 800,
+        alt: 'TypeShelf displaying DejaVu font samples in front of the RCS resource editor.',
+        caption: 'TypeShelf and RCS running together on ptOS/x32 in QEMU.',
+      },
+      {
+        title: 'TeraDesk on x32',
+        src: '/images/features/x32-teradesk-linear48.png',
+        width: 1280, height: 800,
+        alt: 'TeraDesk with grayscale desktop icons and QED displaying the ptOS README.',
+        caption: 'Native TeraDesk with QED running through ParaTOS. Linear.Gry48 icons by Lodovico Zanier.',
+        credit: { label: 'CC BY-NC-ND 3.0', href: 'https://creativecommons.org/licenses/by-nc-nd/3.0/' },
+      },
+      {
+        title: 'EmuDesk on ARM',
+        src: '/images/features/arm-typeshelf-and-rcs.png',
+        width: 1280, height: 800,
+        alt: 'TypeShelf showing system and DejaVu font samples over an RCS window on EmuDesk.',
+        caption: 'TypeShelf and RCS running together on a QEMU Cortex-A7.',
+      },
+      {
+        title: 'EmuDesk on Falcon',
+        src: '/images/features/hatari-typeshelf-and-rcs.png',
+        width: 644, height: 480,
+        alt: 'TypeShelf and the RCS resource editor open together on the emulated Falcon desktop.',
+        caption: 'A 68040 Falcon in Hatari running a local ptOS ROM build with VIDEL truecolor output.',
+      },
+      {
+        title: 'Userspace AES object rendering',
+        src: '/images/features/libaes-objects.png',
+        width: 1280, height: 800,
+        alt: 'A GEM dialog demonstrates buttons, object states and an editable text field.',
+        caption: 'The ptOS libaes object-rendering demonstration draws classic GEM controls in user mode.',
+      },
+    ],
+  },
+  {
+    id: 'native-apps',
+    title: 'Native applications',
+    screenshots: [
+      {
+        title: 'EmuCON in ptTerm',
+        src: '/images/pt-term/emucon-terminal-menu.png?v=menu-separator',
+        width: 1280, height: 800,
+        alt: 'EmuCON displays help for mkdir while the ptTerm Terminal menu is open.',
+        caption: 'The Terminal menu offers Auto, ANSI and Atari VT52 modes for this window on ptOS in ARM QEMU.',
+      },
+      {
+        title: 'ptTerm console',
+        src: '/images/pt-term/terminal-desktop.png?v=menu-separator',
+        width: 1280, height: 800,
+        alt: 'A ptTerm console window shows a file listing on the EmuDesk desktop.',
+        caption: 'A native console program accepts keyboard input and lists files through its PTY.',
+      },
+      {
+        title: 'Job control in ptTerm',
+        src: '/images/pt-term/job-control-desktop.png?v=menu-separator',
+        width: 1280, height: 800,
+        alt: 'Two ptTerm windows on EmuDesk show a background job stopping and resuming.',
+        caption: 'A background job stops with SIGTTIN and resumes in the foreground with SIGCONT.',
+      },
+      {
+        title: 'TypeShelf font specimen',
+        src: '/images/typeshelf/screenshot-specimen.png',
+        width: 804, height: 604,
+        alt: 'TypeShelf displays a scalable font specimen with its character grid.',
+        caption: 'Preview an installed typeface on ptOS in QEMU virt-arm.',
+        credit: { label: 'TypeShelf repository', href: 'https://github.com/kelihlodversson/TypeShelf#screenshots' },
+      },
+      {
+        title: 'TypeShelf Icons view',
+        src: '/images/typeshelf/screenshot-icons.png',
+        width: 804, height: 260,
+        alt: 'TypeShelf displays previews of the installed font families in its Icons view.',
+        caption: 'Browse installed font families on ptOS in QEMU virt-arm.',
+        credit: { label: 'TypeShelf repository', href: 'https://github.com/kelihlodversson/TypeShelf#screenshots' },
+      },
+    ],
+  },
+];
+---
+
+<Layout title="Screenshots | pt/OS" description="See the ptOS desktop and GEM applications on x32, ARM and Falcon, including ORCS through ParaTOS.">
+  <div class="site-shell">
+    <main id="main" class="features-page">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Screenshots</span></nav>
+      <div class="project-intro">
+        <h1>Screenshots</h1>
+        <p class="project-summary">Select any screenshot to view it at full size.</p>
+        <nav class="gallery-nav" aria-label="Screenshot categories">
+          {groups.map(group => <a href={`#${group.id}`}>{group.title}</a>)}
+        </nav>
+      </div>
+      {groups.map(group => <section class="gallery-section" aria-labelledby={group.id}>
+        <h2 id={group.id}>{group.title}</h2>
+        <div class="gallery-grid">
+          {group.screenshots.map(shot => <figure class:list={['feature-screenshot', { 'gallery-featured': shot.featured }]}>
+            <a href={shot.src} aria-label={`View ${shot.title} screenshot at full size`}>
+              <img src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} loading={shot.featured ? 'eager' : 'lazy'} decoding="async" />
+            </a>
+            <figcaption>
+              <h3>{shot.title}</h3>
+              <p>{shot.caption} {shot.credit && <a href={shot.credit.href}>{shot.credit.label}</a>}</p>
+            </figcaption>
+          </figure>)}
+        </div>
+      </section>)}
+    </main>
+    <footer><p>ptOS is derived from <a href="https://github.com/emutos/emutos">EmuTOS</a>.</p><a href="/">Back to ptOS</a></footer>
+  </div>
+</Layout>
+
+<style>
+  .project-summary {
+    margin-bottom: 12px;
+  }
+  .gallery-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    font-size: 13px;
+  }
+  .gallery-section {
+    margin-top: 32px;
+  }
+  .gallery-section h2 {
+    margin-bottom: 14px;
+    font-size: 24px;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .gallery-featured {
+    grid-column: 1 / -1;
+  }
+  .feature-screenshot {
+    margin: 0;
+  }
+  .feature-screenshot > a {
+    display: block;
+  }
+  .feature-screenshot h3 {
+    margin: 0;
+    font-size: 17px;
+    color: #000;
+  }
+  .feature-screenshot p {
+    margin: 4px 0 0;
+    font-size: 13px;
+  }
+  @media (max-width: 760px) {
+    .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
