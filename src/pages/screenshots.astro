@@ -1,7 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { paramacScreenshots } from '../data/paramac-screenshots';
 
 const groups = [
+  {
+    id: 'paramac',
+    title: 'ParaMac on pt/OS',
+    screenshots: paramacScreenshots,
+  },
   {
     id: 'classic-apps',
     title: 'Classic GEM applications',
@@ -117,7 +123,7 @@ const groups = [
 ];
 ---
 
-<Layout title="Screenshots | pt/OS" description="See the ptOS desktop and GEM applications on x32, ARM and Falcon, including ORCS through ParaTOS.">
+<Layout title="Screenshots | pt/OS" description="See classic Macintosh applications through ParaMac and GEM applications on the ptOS desktop.">
   <div class="site-shell">
     <main id="main" class="features-page">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Screenshots</span></nav>
@@ -130,6 +136,7 @@ const groups = [
       </div>
       {groups.map(group => <section class="gallery-section" aria-labelledby={group.id}>
         <h2 id={group.id}>{group.title}</h2>
+        {group.id === 'paramac' && <p class="screenshot-context"><a href="/projects/paramac/">About ParaMac</a></p>}
         <div class="gallery-grid">
           {group.screenshots.map(shot => <figure class:list={['feature-screenshot', { 'gallery-featured': shot.featured }]}>
             <a href={shot.src} aria-label={`View ${shot.title} screenshot at full size`}>

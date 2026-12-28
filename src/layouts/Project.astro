@@ -1,6 +1,7 @@
 ---
 import Layout from './Layout.astro';
 import ToolchainInstall from '../components/ToolchainInstall.astro';
+import { paramacDesktopScreenshot } from '../data/paramac-screenshots';
 const { project } = Astro.props;
 ---
 <Layout title={`${project.name} | pt/OS`} description={project.summary}>
@@ -24,6 +25,14 @@ const { project } = Astro.props;
         </section>)}
       </div>
       {project.slug === 'toolchain' && <ToolchainInstall />}
+      {project.slug === 'paramac' && <section class="screenshots" aria-labelledby="screenshots-title">
+        <h2 id="screenshots-title">ParaMac on the pt/OS desktop</h2>
+        <figure>
+          <a href={paramacDesktopScreenshot.src}><img src={paramacDesktopScreenshot.src} width={paramacDesktopScreenshot.width} height={paramacDesktopScreenshot.height} alt={paramacDesktopScreenshot.alt} loading="lazy" decoding="async" /></a>
+          <figcaption>{paramacDesktopScreenshot.caption}</figcaption>
+        </figure>
+        <a href="/screenshots/#paramac">More ParaMac screenshots</a>
+      </section>}
       {project.slug === 'pt-term' && <section class="screenshots" aria-labelledby="screenshots-title">
         <h2 id="screenshots-title">pt/Term on the pt/OS desktop</h2>
         <p class="screenshot-context">Captured on ptOS under ARM QEMU with EmuDesk behind the terminal windows.</p>
