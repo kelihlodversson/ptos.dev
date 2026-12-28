@@ -3,6 +3,29 @@ export const toolchainRelease = 'v1.0.7';
 
 export const projects = [
   {
+    slug: 'paramac', group: 'projects', name: 'ParaMac', category: 'Subproject',
+    tagline: 'Classic Macintosh windows on the GEM desktop.',
+    summary: 'Run compatible 68k and PowerPC Macintosh applications alongside GEM applications on ptOS.',
+    repository: 'https://github.com/kelihlodversson/paraMac',
+    sections: [
+      {
+        title: 'Macintosh applications on pt/OS',
+        text: 'ParaMac uses the ROM-free Macintosh Toolbox and QuickDraw from Executor 2000. Each Macintosh application runs in its own ptOS process. CUIS and CDIS integrate its windows with the GEM desktop and shared menu bar. TeraDesk file associations and a shared text clipboard connect Macintosh and GEM applications.',
+        source: { label: 'ParaMac desktop integration', url: 'https://github.com/kelihlodversson/paraMac/blob/master/docs/ptos-m7.md' },
+      },
+      {
+        title: '68k and PowerPC',
+        text: 'ParaMac builds for ptOS on x32, ARMv7 and MMU-equipped m68k. On m68k, compatible 32-bit clean Macintosh 68k code can run directly on the CPU. ParaMac uses syn68k to emulate 68k code and PowerCore for PowerPC PEF applications. Compatibility varies with the Toolbox calls and libraries an application uses.',
+        source: { label: 'm68k and PowerPC support', url: 'https://github.com/kelihlodversson/paraMac/blob/master/docs/ptos-m9.md' },
+      },
+      {
+        title: 'Build and run',
+        text: 'Use the ptOS SDK to build paramac.app for the desktop or paramac-headless.ttp for command-line runs. A MacBinary package can carry both forks of a classic Macintosh application in one file.',
+        source: { label: 'ParaMac build instructions', url: 'https://github.com/kelihlodversson/paraMac#building-and-running-on-ptos' },
+      },
+    ],
+  },
+  {
     slug: 'paratos', group: 'projects', name: 'ParaTOS', category: 'Subproject',
     tagline: 'A bridge for classic TOS programs.',
     summary: 'Run compatible classic m68k TOS programs on ptOS, Linux and macOS.',
