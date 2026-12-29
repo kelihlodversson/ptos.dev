@@ -73,6 +73,26 @@ const groups = [
     ],
   },
   {
+    id: 'mint-utils',
+    title: 'Text-based MiNT utilities',
+    screenshots: [
+      {
+        title: 'Bash and ls',
+        src: '/images/mint-utils/bash-coreutils-desktop.png',
+        width: 1280, height: 800,
+        alt: 'EmuDesk shows the demo folder beside ptTerm, where Bash lists the same files with ls.',
+        caption: 'An interactive Bash login shell in ptTerm runs ls and head beside the EmuDesk folder window.',
+      },
+      {
+        title: 'Coreutils pipelines',
+        src: '/images/mint-utils/bash-coreutils-pipelines.png',
+        width: 1280, height: 800,
+        alt: 'Bash in ptTerm displays grouped city counts from sort and uniq beside the EmuDesk folder window.',
+        caption: 'Bash pipes sort into uniq to count repeated lines, then runs wc to count the original lines.',
+      },
+    ],
+  },
+  {
     id: 'native-apps',
     title: 'Native applications',
     screenshots: [
@@ -123,7 +143,7 @@ const groups = [
 ];
 ---
 
-<Layout title="Screenshots | pt/OS" description="See classic Macintosh applications through ParaMac and GEM applications on the ptOS desktop.">
+<Layout title="Screenshots | pt/OS" description="See GEM applications, MiNT command-line tools and classic Macintosh applications running on ptOS.">
   <div class="site-shell">
     <main id="main" class="features-page">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Screenshots</span></nav>
@@ -136,6 +156,7 @@ const groups = [
       </div>
       {groups.map(group => <section class="gallery-section" aria-labelledby={group.id}>
         <h2 id={group.id}>{group.title}</h2>
+        {group.id === 'mint-utils' && <p class="screenshot-context">GNU Bash and Coreutils for MiNT/m68020 run through ParaTOS in ptTerm on the ptOS/x32 EmuDesk desktop.</p>}
         {group.id === 'paramac' && <p class="screenshot-context"><a href="/projects/paramac/">About ParaMac</a></p>}
         <div class="gallery-grid">
           {group.screenshots.map(shot => <figure class:list={['feature-screenshot', { 'gallery-featured': shot.featured }]}>
