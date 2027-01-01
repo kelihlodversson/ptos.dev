@@ -9,6 +9,20 @@ export const paramacDesktopScreenshot = {
 export const paramacScreenshots = [
   paramacDesktopScreenshot,
   {
+    title: 'Risk! on ARMv7',
+    src: '/images/paramac/risk-armv7.png',
+    width: 1280, height: 800,
+    alt: 'The Risk! world map shows colored territories and army counts in front of a TeraDesk file window.',
+    caption: 'The Macintosh game bundled with Executor runs through ParaMac on ptOS in ARM QEMU. This match has one human player and two computer players.',
+  },
+  {
+    title: 'Risk! on m68k',
+    src: '/images/paramac/risk-m68k.png',
+    width: 1280, height: 800,
+    alt: 'The Risk! world map shows Player 2’s turn, with five armies in Greenland.',
+    caption: 'ParaMac runs the game’s Macintosh 68k code directly on the QEMU 68040. The board shows the start of the next player’s turn.',
+  },
+  {
     title: 'Macintosh and GEM windows on m68k',
     src: '/images/paramac/m68k-windows.png',
     width: 1280, height: 800,
